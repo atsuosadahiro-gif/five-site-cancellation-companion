@@ -1,0 +1,1179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{12415A}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink} Five-site cancellation}
+\fancyhead[R]{\small QSPACE-Unification P3\quad / \quad RC2}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newcommand{\D}{\mathcal D}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\dd}{\mathrm d}
+\title{\color{ink}Five-site cancellation of a cubic coefficient\\ at every nonnegative baseline increment}
+\author{Atsuo Sadahiro}
+\date{20 December 2026 \quad $\cdot$ \quad Release candidate 2}
+\hypersetup{pdftitle={Five-site cancellation of a cubic coefficient at every nonnegative baseline increment},pdfauthor={Atsuo Sadahiro},bookmarksnumbered=true}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many masses must change to cancel a third-order response while preserving three signed moments? For a midpoint initialization of an alternating polynomial contact problem, five changes suffice at every even order $m\ge6$ and every prescribed relative increase $q\ge0$ of the baseline. The construction joins sparse directions through a common intermediate block. A signed mixed term controls the entire unbounded range of $q$. For each order, the minimum is five at every positive increment except for a nonempty finite set where it is four. These exceptional increments accumulate at zero as the order grows. At zero increment we certify a minimum of five for all 148 even orders through 300. For larger orders we bound the number of singular supports and derive restrictions on the locations and parities of any four-site cancellation.
+\end{abstract}
+
+\section{The problem}
+In the moving support problem of \cite{p2}, several mass vectors can have the same second-order profile but different third-order responses. We ask whether a specified baseline and three signed moments leave enough freedom to set the cubic coefficient to zero. A change in a mass is counted once, irrespective of its magnitude or direction.
+
+Section 22 of \cite{p2} gives a five-site construction for sufficiently large increases from a general admissible starting vector. Here we fix a particular midpoint and cover every nonnegative increase, including zero. At zero one must preserve a fourth linear quantity. This distinction explains why the positive-increment classification does not immediately settle minimality at zero.
+
+\paragraph{Relation to moment representations.}
+Positive cubature results such as Tchakaloff's theorem \cite{bt} bound the number of atoms needed to represent prescribed polynomial moments. Here all initial sites must retain positive masses. We count the coordinates that change from a fixed vector, and also impose a quadratic equality in the reciprocal masses. The interpolation step uses classical divided differences \cite{db}. The sign of the ordered mixed term in Section 7 is what makes the construction uniform in the increment.
+
+\paragraph{Guide to the results.}
+Sections 2--9 construct the cancellation. Sections 10--14 analyze the exceptional increments and prove the initial sign. Sections 15--17 localize singular supports and extend the finite minimum test to 300. Sections 18--21 derive a necessary separation between the two changes closest to the last interior extremum. The minimum at zero above 300 remains open.
+
+\paragraph{Geometry and notation.}
+We use the alternating family of \cite[Secs.~5--12, 20, 22--23 and Appendix C]{p2}. Lowercase site labels are coordinates in $[0,1]$. We use $X$ when the second site is scaled to one.
+Write $a_1<\cdots<a_{2m+3}$ for the interior alternating sites in $[0,1]$.
+The polynomial $p_m$ of degree $4m+4$ has derivative proportional to
+$x^{m+2}(x-a_2)^{m-2}\prod_j(x-a_j)$ with positive leading coefficient. It has norm one, endpoint values one and values $\sigma_i=(-1)^j$ at $i=a_j$. Put
+\[
+ c=a_2,\quad u=a_3,\quad s=a_5,\quad v=a_{2m+2},\quad b=a_{2m+3},
+ \qquad I=\{a_j\}\setminus\{c,u,b\}.
+\]
+Use $X=x/c$, $X_i=i/c$, $r=1/c$, $U=u/c$, $\beta=b/c$, $p(X)=p_m(cX)$. Define
+\begin{align*}
+ g(X)&=X(X-1)(X-U)(X-r),& V(X)&=(\beta-X)\prod_{i\in I}(X-X_i)^2,\\
+ H&=-\beta Ur/(2g(\beta)),& B_b&=H/(-V'(\beta)),\\
+ V_i&=V''(X_i)/2,& h_i&=\frac{Hg(\beta)}{(\beta-X_i)V_i g(X_i)},\\
+ d_i&=-\sigma_i h_i^2 V_i X_i,&\kappa_i&=-\sigma_i h_i^2p''(X_i)/2>0.
+\end{align*}
+For masses $M_i>0$ write $f_i=1/M_i$. We measure changes by $\#\{i:f_i\ne z_i\}$, where $z$ is defined below. Define $K(f)=B_b p''(\beta)/2+\kappa\cdot f$ and, for $\deg S\le2$,
+\[
+ \D_f(XS)=H[(g'/g)(\beta)(XS)(\beta)-(XS)'(\beta)]
+ +\sum_{i\in I}d_i f_i S(X_i).
+\]
+Thus the three moment rows are $d_i(1,X_i,X_i^2)$. All counts refer to changes on $I$.
+
+\section{Initialization and statement}
+In the following initialization, $e_s$ denotes the coordinate vector at $s$. For $f=\mathbf1+\delta e_s$ write $\delta_F,\delta_H$ for the zeros of $\D_f$ on the first and third of the following rays, respectively:
+\[
+ X^2(X-1),\quad X^2(X-U),\quad X(X-1)(r-X),\quad X(X-U)(r-X).
+\]
+Denote the rays by $F_0,G_0,H_*,M_0$ in this order. Set
+\[
+ z=\mathbf1+\tfrac12(\delta_H+\delta_F)e_s,\quad
+ \tau=\D_z(H_*)/r,\qquad K_0=K(z).
+\]
+The quantity $F$ below is called cubic because it multiplies the third power of the perturbation parameter in the support expansion. As a function of reciprocal masses it is quadratic. Thus interpolating the reciprocals along a segment leads to a univariate quadratic.
+The four losses in the cutoff criterion of \cite[Sec.~8]{p2} are $0,U-1,r,Ur+(U-1)(r-1)$. We verify that only $H_*$ is active and $\tau>0$. For a fixed relative increment $q\ge0$, the minimum means the least number of changes satisfying all four conditions of Theorem 1, including the strict inequalities. The cutoff $\tau$ stays fixed because the moments stay fixed.
+
+\begin{theorem}
+For every even $m\ge6$ and every real $q\ge0$ there exists $f>0$ with
+\[
+ \D_f=\D_z,\qquad K(f)=(1+q)K_0,\qquad E(f)<0,\qquad F(f)=0,
+ \qquad |\{i:f_i\ne z_i\}|\le5 .
+\]
+Here $F=C_3$ is the cubic coefficient of \cite{p2}. At $q=0$, if $F(z)\ne0$, a segment from $z$ with opposite endpoint signs has a unique simple interior zero.
+\end{theorem}
+We give the exact polynomial used in the proof. Put $G=(X-r)(X-1)^2$, $R_0=XG$, and use subscripts to denote evaluation at $X_i$. Set
+\[
+ \lambda_i=\frac{-\sigma_i h_i p''(X_i)}{V_i R_0(X_i)},\quad
+ E_i=\frac{-r(U-1)\lambda_i}{U-X_i},\quad E(f)=\sum E_i f_i,\quad
+ J_i=\frac1{X_i-\beta}+2\sum_{j\ne i}\frac1{X_i-X_j}.
+\]
+With $\nu=2\sum_i(\beta-X_i)^{-1}+(g'/g)(\beta)$ and $P=p'''/(2p'')$,
+the formula of \cite[Appendix C]{p2} in cardinal coordinates reads
+\begin{align*}
+ F(f)&=C_0+\ell(f)+M(f,f),\qquad C_0=B_b p''(\beta)(\nu/2-P(\beta)/3),\\
+ \ell_j&=-\frac{H R_0(\beta)\lambda_j}{\beta-X_j}
+ \left[(R_0'/R_0-g'/g)(\beta)-\frac1{\beta-X_j}\right]-\tau E_j,\\
+ M_{ij}&=d_iG_i\lambda_j/(X_i-X_j)\qquad(i\ne j),\\
+ M_{ii}&=d_iG_i\lambda_i[J_i+(R_0'/R_0)_i]
+ +h_i^3p''(X_i)\left[\frac{1/(\beta-X_i)-J_i-(g'/g)_i}{2}-\frac{P_i}3\right].
+\end{align*}
+In particular $M$ is ordered. Swapping its arguments in just one mixed term would invalidate the sign argument.
+
+\section{A path with five changes}
+For an increasing four-site list $S$ of alternating index parity let $B(S)$ be the vector supported there proportional to
+\[
+ \left(d_i\prod_{k\in S\setminus\{i\}}(i-k)\right)^{-1},\qquad \kappa\cdot B(S)=1 .
+\]
+It is positive on its support by alternation and annihilates the three rows by interpolation. Also
+$E_i=-C_E\kappa_i(b-i)/(i-c)$ with $C_E=-2r(U-1)/(Hg(\beta))>0$.
+Thus $E(B(S))<0$ if $S$ lies above $u$.
+
+For $m\ge200$ use the following two lists of five sites. The entries are original indices. Choose $j$ nearest to $0.34m$ with the indicated parity, breaking ties downward.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Target sign & First three & $t=a_j$ & $y$\\\midrule
+$-$ & $4,5,6$ & odd $j$ & $a_{2m+2}$\\
+$+$ & $5,6,7$ & even $j$ & $a_{2m+1}$\\\bottomrule
+\end{tabular}
+\end{center}
+On either list let $B$ use the first four and $A$ the last four. Write
+\[
+ \alpha=1/(2A_y),\quad w=z-\alpha A,\quad Z=w+\alpha B,\quad Q=qK_0 .
+\]
+The estimates below show $Z>0$, $E(Z)<0$ and
+\[
+ \sg F(Z+QB)=-\sg d_t\qquad(Q\ge0). \tag{1}
+\]
+Only $Z$ and the path need be positive. The auxiliary $w$ may have negative entries.
+
+\paragraph{Connecting the signs.}
+Use subscripts $-$ and $+$ for the two lists. Put $B_c=B(\{a_4,a_5,a_6,a_7\})$. Join the following points in order by straight segments:
+\[
+ Z_-+QB_-,\qquad z+QB_-,\qquad z+QB_c,\qquad z+QB_+,\qquad Z_++QB_+ .
+\]
+Every vertex satisfies the two affine constraints, positivity and $E<0$, so every segment does as well. Each outer segment uses one five-site list. Each middle segment uses the union of two four-site lists sharing three sites. Hence every point differs from $z$ on at most five sites. By (1) continuity gives a zero. At $Q=0$ the three middle vertices coincide with $z$. If needed choose the outer segment of opposite sign. A polynomial of degree at most two changing sign between endpoints has exactly one interior zero and that zero is simple.
+
+This construction does not give one common support for all targets. It does not impose a uniform lower bound on the final masses.
+
+\section{Large orders: geometry and weights}
+Assume $m\ge200$. Write $\theta_x=\arcsin\sqrt{x}$, $\eta=1/(7m^2)$ and $T(x)=x|x-c|$. The Bernstein--Szeg\H{o} inequality for real trigonometric polynomials \cite{totik} gives
+$|Q'|^2\le (8m+8)^2(1-Q^2)$ for $Q(\theta)=p_m(\sin^2\theta)$.
+Integrating between consecutive extrema gives angular gaps of at least $h=\pi/(8m+8)$, including the endpoint intervals, as in \cite[Sec.~22]{p2}. Thus coordinate gaps exceed $\eta$. Counting steps gives $c\le1/2$, $u<0.51$. Write
+\[
+ P_0(x)=x^{m+3}(x-c)^m(1-x)\prod_{j=2}^{m+1}(x-a_{2j})^2,\qquad
+ 1-p_m=2P_0/P_0(a_1).
+\]
+The monic Chebyshev bound gives $2^{-8m-7}\le P_0(a_1)\le(c^2/4)^m$, so $c>0.12$. Logarithmic differentiation gives $a_1<0.51c$. If $u\le1.15c$ then $P_0(u)/P_0(c/2)\le2.3^3(4\cdot1.15\cdot0.15)^m<1$, impossible. Thus $T(a_1)\le c^2/4<T(t)$ once $t-u>0.07$.
+
+At $p_*=a_{2m+1}$ the left-hand terms of the logarithmic derivative sum to at least $2m$. The opposing terms sum to $2/(v-p_*)+1/(1-p_*)$. Hence $\Delta=v-p_*\le1.5/m$. If $1-v>3\Delta$, evaluation at $v+2\Delta$ increases the double factor by four, retains more than a quarter of the endpoint factor and increases all others relative to $p_*$. Thus $1-v\le3\Delta$ and $y\ge0.97$.
+
+Counting steps again gives $\theta_t\le\pi/2-1.66\pi/8$ and $\theta_t-\theta_{a_7}\ge0.298\pi/8$. Since $\theta_c>0.35$, the squared-sine difference and $\cot\theta_t\ge0.75$ give
+\[
+ t<0.64,\quad t-a_7>0.07,\quad a_7/t<0.86,\quad b-t>0.33 .
+\]
+On $[u,t]$ the derivative of $\sin^2\theta$ in angle exceeds $0.62$, so selected gaps exceed $1/(5m)$.
+
+Write $D_i=|p_m''(i)|$. At odd sites the log curvature gives $D_i\ge4$. At an even site in $I$, $\log(P_0(x)/(x-i)^2)$ is concave between neighboring zeros after removing the double factor. On the side where its tangent decreases or stays flat, comparison at the adjacent odd site gives $D_i\ge4$. The trigonometric derivative bound of \cite[Sec.~22]{p2} gives $D_i\le16(m+1)^2/[i(1-i)]\le240m^4$.
+
+Let $g_n=x(x-c)(x-u)(x-1)$ and $p_m'=C x^{m+2}(x-c)^{m-2}\prod_j(x-a_j)$. Then $C=2(4m+4)/P_0(a_1)$. Substituting this product in the definitions yields
+\[
+ \frac{|d_i|}{H}=\frac{c^{4m}H g_n(b)^2 C^2 T(i)^{2m-4} i^7}{(b-i)(1-i)^2D_i^2},
+ \qquad L_i:=\frac{\kappa_i}{|d_i|}\ \propto\
+ \frac{T(i)^{2m-2}i^5(i-u)^2(b-i)}{D_i}.
+\]
+All proportionality constants are positive and site independent.
+
+\section{Separation of scales and activation}
+Let $R$ be the monic residual factor of $1+p_m$ after removing all odd-site double factors. By the root barrier in \cite[Sec.~22]{p2}, $0<R'/R\le2m/(x-u)$ for $x>u$. Substitution of the curvature formula there gives, for $i>u$,
+\[
+ |d_i|\propto i R(i)^2/(b-i),\quad
+ L_i\propto i^{m+2}(i-c)^m(i-u)^2(b-i)(1-i)R(i).
+\]
+Set $N=|d_v|$, $L=L_y$, $l=L_t$. We use
+\begin{align}
+ N&\ge m^{18},\quad \max |d_i|=N,\quad |d_y|\ge N/m^6,\quad L\ge1,\nonumber\\
+ \max L_i&\le m^6L,\qquad \max_{i\le t}L_i\le m^5l,\qquad l/L<m^{-52}. \tag{2}
+\end{align}
+Indeed $H\ge0.007$, $Hg_n(b)^2\ge0.00005\eta$, $T(v)>0.38$ and $c^{2m}C\ge8m4^m$ give
+\[
+ N/H\ge 0.00005\eta\,0.8^7\,64m^2\,1.52^{2m}/(240m^4)^2.
+\]
+For $i=a_1,a_4,s$ the ratio $|d_i|/N$ is at most $0.44^{2m-4}(60m^4)^2$ by the product formula. Monotonicity covers the other sites. Integrating $R'/R$ gives $R(v)/R(y)\le e^{6.525}$, so $|d_y|/N\ge0.97\eta e^{-13.05}$. Also
+\[
+ L_y/|d_y|=c^2D_y[(b-y)(y-c)(y-u)(1-y)]^2/[2(cub/2)^2]>m^{-12}.
+\]
+For $i\le t$, $T(i)\le T(t)$ and $D_t/D_i\le100m^2$, giving $L_i/l\le100m^2/(0.07^2\cdot0.33)$. Since $T(t)/T(y)\le(0.64/0.97)^2$, $l/L\le420m^6\,0.44^{2m-4}$. For $u<i\le y$ the residual formula gives $L_i/L\le\eta^{-2}$ and for $v>y$ gives $L_v/L\le2e^{1.6+3.2+6.525}$. The exponential comparisons hold at 200 and improve by adjacent ratios.
+
+\paragraph{Midpoint.}
+For each $S$ below, $\D_{\mathbf1}(XS(cX))<0$:
+\[
+ (x-c)(1-x),\quad(x-c)(x-s),\quad x(x-s),\quad(1-x)(x-s).
+\]
+Indeed from $a_6$ onward $|d_i|S(i)$ increases, since $(1-i)/(b-i)$ increases. Pair odd sites with the next even site, leaving $a_6$ negative. The last pair contributes at most $-0.13\eta^2N$ by the factor $i$ and $S(v)>0.13\eta$. The three early bounds above and the endpoint bound $8H/\eta$ together contribute less than $0.01\eta^2N$ in magnitude.
+
+Divide each ray by $r^3x$ and normalize its resulting quadratic to value one at $s$. The differences in the pairs $(F_0,H_*),(G_0,F_0),(M_0,H_*)$ are positive multiples of the last three test polynomials. Thus $0<\delta_H<\delta_F<\delta_G$ and $\delta_M>\delta_H$. At the midpoint $\D_z(M_0)<(s-u)\D_z(H_*)/(s-c)$ and its loss exceeds $r$. This proves sole activation. Moreover $E(z)<0$: only $a_1$ can contribute positively, $|(b-a_1)/(a_1-c)|<18$, $(b-v)/(v-c)>\eta$, and (2) gives $\kappa_{a_1}/\kappa_v<m^{-41}$.
+
+\section{The dominant block}
+Write $D(f)=\sum|d_if_i|$ and $P_1(f)=\sum\kappa_i|f_i|$. Within a block ending at $e$ the ratio of each absolute moment weight to the last is at most $(5m)^2$ by canceling one shared gap. In $A$ the earlier $L_i/L$ are at most $m^{-47}$. In $B$ the residual formula gives $L_i/l\le10\cdot0.86^{2m+2}$. Hence
+\[
+ \kappa_y A_y,\ \kappa_t B_t\in[1/2,1],\qquad
+ NL/(2m^6)\le\alpha\le NL,\quad D(A)\le m^4/L,\quad D(B)\le m^4/l.
+\]
+On the five sites let $\omega_i=L_i/\prod_{k\ne i}|i-k|$ using only this list and $\mu=\sum i\omega_i/\sum\omega_i$. The displacement $B-A$ is proportional to $(\mu-i)\omega_i/\kappa_i$ with positive factor. Indeed these entries satisfy the moment equations by interpolation and the fourth equation by centering. The moment kernel has basis $A,B$ and the negative last entry fixes orientation. Each earlier weight relative to the last is at most $(5m)^3m^{-47}$, so $\mu>t$. Thus $Z_y=1/2$ and all other entries stay positive. Since $(b-i)/(i-c)$ decreases above $u$, $E(B-A)<0$.
+
+For the block $S$ of $B$, the ordered matrix formula, or \cite[Sec.~20]{p2}, gives
+\[
+ M(B,B)=\sum_{i\in S}h_i^3B_i^2 p''(X_i)cH_i,\qquad
+ H_i=U_i+\sum_{j\in S\setminus\{i\}}\frac1{i-j},
+\]
+\[
+ U_i=\frac1{2i}+\sum_{j\in I\setminus\{i\}}\frac1{i-j}
+ -\frac12\left(\frac1{i-c}+\frac1{i-u}+\frac1{i-1}\right)
+ -\frac{p_m'''(i)}{6p_m''(i)}.
+\]
+Here $c$ converts the reciprocal gaps to the $X$ coordinate. By \cite[Sec.~22]{p2}, $U_i\le-m+2/(b-i)$, whence $H_t<-m/2$ and the earlier $|H_i|<100m^3$ by spacing.
+
+Apart from a common factor, absolute summands are $W_i|H_i|/\prod_{j\in S\setminus\{i\}}(i-j)^2$ by (22.1) of \cite{p2}, with
+\[
+ W_i=i^{m+2}(i-c)^{m+1}(i-u)^3(1-i)^2(b-i)R(i).
+\]
+Thus $W_i/W_t\le30\cdot0.86^{2m+2}$ for earlier sites, and their total relative magnitude is at most $90\cdot0.86^{2m+2}(5m)^4\,200m^2<1/2$. Since $h_t>0$ and
+$|h_t/d_t|=(b-t)(t-c)(t-u)(1-t)/(cub/2)>0.0005$,
+the identity $|h_t^3B_t^2p''(X_t)|=2\kappa_t B_t|d_tB_t||h_t/d_t|$ gives
+\[
+ \sg M(B,B)=-\sg d_t,\qquad |M(B,B)|\ge1/(m^2l). \tag{3}
+\]
+
+\section{Mixed terms and uniformity in the increment}
+Split $w=w_-+w_+$ at $t$, with $w_+$ supported strictly to its right and positive there. Set $\Pi(X)=\prod_{i\in S}(X-X_i)$ and $d_iB_i=C_S/\Pi'(X_i)$ on $S$. For every $j>t$, interpolation of the cubic $G$ yields
+\[
+ \sum_{i\in S} B_i M_{ij}=-C_S\lambda_j G(X_j)/\Pi(X_j).
+\]
+Here $\lambda_j<0$, $G(X_j)<0$, $\Pi(X_j)>0$ and $\sg C_S=\sg d_t$. Therefore $M(B,w_+)$ reinforces (3).
+
+Put $a=\alpha+Q$, $\rho=a/\alpha\ge1$. Exactly
+\begin{align*}
+ F(w+aB)&=a^2M(B,B)+aM(B,w_+)+\epsilon,\\
+ \epsilon&=F(w)+a[\ell(B)+M(w,B)+M(B,w_-)] .
+\end{align*}
+We give coefficient bounds below. They imply
+\[
+ |M(f,k)|\le m^{10} D(f)P_1(k),\quad
+ |\ell(f)|\le m^{15}NP_1(f),\quad |C_0|\le m^{28}N .
+\]
+Since $D(z)\le m^5 N$, we have $D(w)\le m^6 N$, $P_1(w)\le m^{12}NL$, $P_1(w_-)\le m^{11}Nl$ by (2). Consequently
+\[
+ |\epsilon|\le\rho m^{30}N^2L,\qquad
+ a^2|M(B,B)|\ge\frac{\rho^2N^2L^2}{4m^{14}l}>
+ \tfrac14\rho^2m^{38}N^2L .
+\]
+This proves (1) simultaneously for every increment. The fixed vector $w$ is essential for the linear dependence of the error bound on $\rho$.
+
+\section{Details of the bounds}
+In the original coordinate all sites have magnitude less than 9 and inverse gaps at most $7m^2$. Also $|Hg(\beta)|=\beta Ur/2\ge1/2$, $H\le m^3$ by the terminal gaps from $c,u$ and spacing from 1 in the unit interval.
+The unit value of $\D(F_0)$ has magnitude at most $162mN+8H\cdot9^3\cdot7m^2$. Its slope is at least $\eta|d_s|$, and the midpoint precedes its zero. Adding the unit contribution $2mN$ gives $D(z)\le m^5N$. The same endpoint estimate and $|(X-1)(r-X)|\le81$ give $\tau\le m^6 N$.
+
+Direct cancellation gives
+\[
+ |\lambda_j|/\kappa_j=
+ 2\left|\frac{(\beta-X_j)(X_j-U)}{Hg(\beta)(X_j-1)}\right|\le m^4,\qquad
+ |h_i/d_i|\le2\cdot9^4 .
+\]
+The diagonal brackets are bounded by $100m^3$ by counting inverse gaps in the derivative products, including multiplicity. Since $|h_i^3p''(X_i)|=2\kappa_i|h_i|$, both diagonal and off-diagonal entries are bounded by $m^{10}|d_i|\kappa_j$. Also $|E_j|\le m^8\kappa_j$ and $|\ell_j+\tau E_j|\le m^{15}\kappa_j$ directly, which gives the stated linear bound using $N\ge m^{18}$.
+
+For the constant term the derivative product yields
+\[
+ B_b|p''(\beta)|=c^{4m+2}HC^2b^{2m+4}(b-c)^{2m-2}(b-u)^2/D_b .
+\]
+Divide by the formula for $N$ in Section 4. Since
+$\log(T(b)/T(v))\le(4.5/m)(1/0.97+1/0.47)$,
+\[
+ B_b|p''(\beta)|/N\le
+ 2\cdot10^4\eta^{-1}e^{30}(240m^4)^2/(4\cdot0.97^7).
+\]
+Multiplying by $100m^3$ suffices for the constant bound. Finally the six terms\[ C_0,\ell(w),M(w,w),a\ell(B),aM(w,B),aM(B,w_-)\] are bounded in units of $\rho N^2L$ respectively by
+\[
+ m^{28},\quad m^{27},\quad m^{28},\quad m^{15},\quad m^{16},\quad m^{25}.
+\]
+Their sum is below $m^{30}$. The accompanying rational checks cover the main scalar comparisons. They do not replace the estimates in the proof.
+
+\section{Finite orders and reproducibility}
+For even $6\le m\le200$ use positions in the ordered set $I$, counting from one. Take $(2,3,4,5,m+4)$ for $m=6,8$ and $(1,2,3,4,m+1)$ otherwise. Use the same $A,B,Z$ as in Section 3. In the program both directions are scaled by $K_0$ and $\alpha$ is divided by $K_0$, leaving $Z$ unchanged.
+
+For all 98 orders the interval evaluations of Section 11 verify the midpoint conditions, $z,Z>0$, $E(z),E(Z),E(A),E(B)<0$, and the signs below. Each row lists the constant, linear and quadratic coefficients in $Q$ in mathematical normalization. The program uses $q$ instead, with identical signs.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Expression & Constant & Linear & Quadratic\\\midrule
+$F(z+QA)$ & $-$ & $-$ & $-$\\
+$F(Z+QB)$ & $+$ & $+$ & $+$\\\bottomrule
+\end{tabular}
+\end{center}
+Thus one segment in the five sites suffices for every $Q\ge0$. At zero it starts at $z$. This completes the computer-assisted part of the argument.
+
+\paragraph{Node enclosure.}
+We detail the constants for the interlacing method of \cite[Sec.~22]{p2}. Trial sites on the $10^{-40}$ grid have gaps above $4\cdot10^{-6}$. Integer products and divisions verify a maximum to minimum odd-site height ratio below $1+10^{-30}$ for $P_0$ and absolute log derivatives below $10^{-27}$. At fixed even sites each actual maximizer is within $10^{-27}$ by log curvature at most $-1$. The log height adjustment is at most $10^{-54}$. Equate these log maxima to one unknown common level initialized at the first trial log height.
+
+Here is the inverse bound used in all three order ranges. Let $y_i$ be the odd trial sites and $t_j$ the even ones, with multiplicities $w_j$ in $P_0$. Up to column signs the frozen Jacobian evaluates
+$R(x)=c_0+\sum_j w_j v_j/(x-t_j)$ at the $y_i$. This follows by differentiating the log maxima with respect to the roots, since the derivative in the maximizing coordinate vanishes. For the frozen matrix we use the trial $y_i$ in place of the exact maximizers. Write $A(x)=\prod_i(x-y_i)$, $B(x)=\prod_j(x-t_j)$ and $\delta$ for the minimum trial gap. For data $|R(y_i)|\le1$, interpolation of $BR$ gives
+\[
+ R(x)=\frac{A(x)}{B(x)}
+ \sum_i\frac{\alpha_i R(y_i)}{x-y_i},\qquad
+ \alpha_i=\frac{B(y_i)}{A'(y_i)}>0,\quad\sum_i\alpha_i=1.
+\]
+The last two statements follow from interlacing and the expansion of $B/A$ at infinity. Hence $|c_0|\le1$. To bound a residue of $A/B$, differentiate $B/A=\sum_i\alpha_i/(x-y_i)$. Since all nodes lie in $[0,1]$,
+\[
+ |(B/A)'(t_j)|=\sum_i\frac{\alpha_i}{(t_j-y_i)^2}\ge1 .
+\]
+Thus $|A(t_j)/B'(t_j)|\le1$. Taking residues of $R$ now gives $|w_jv_j|\le1/\delta$. This proves the required inverse row norm bound, at most $250000$ in the first range.
+Each maximizer is nonexpansive in the sup norm by implicit differentiation, since its derivatives including the endpoints are nonnegative and sum to one. On a ball of radius $10^{-20}$ each unweighted reciprocal in the Jacobian changes by at most $2.1\cdot10^{-20}/(3.99\cdot10^{-6})^2$. The weight sum is at most 804, so the frozen inverse iteration contracts by a factor below $0.27$ with initial step below $10^{-21}$. Thus radius $2\cdot10^{-20}$ encloses every site. See Section 11 for the outward interval evaluation.
+
+\clearpage\section{When five changes are necessary}
+
+\begin{theorem}
+For each even $6\le m\le240$, the minimum at $q=0$ is five. There is a nonempty finite set $\mathcal E_m\subset(0,\infty)$ of cardinality at most $2\binom{2m}{4}$ such that the minimum is four on $\mathcal E_m$ and five everywhere else on $[0,\infty)$. In particular the minimum stays five on some interval $[0,\varepsilon_m)$.
+\end{theorem}
+
+\begin{proof}
+Let $T$ have columns $(d_i,d_i X_i,d_i X_i^2,\kappa_i)^\top$. We verify that every four columns are independent. Dividing each column by $d_i$ replaces its last entry by $f_i=\kappa_i/d_i$, with its sign retained. The first three rows now evaluate $1,X,X^2$. A four-column minor vanishes exactly when the four data values lie on a polynomial of degree at most two.
+
+Use indices in increasing order. For the two largest indices $j<h$ of a quadruple form, for each $i<j$,
+\[
+ t_i=\frac{1}{X_i-X_h}
+ \left(\frac{f_i-f_j}{X_i-X_j}-\frac{f_j-f_h}{X_j-X_h}\right).
+\]
+This is the leading coefficient of the quadratic interpolating the data at $i,j,h$. Two such quadratics agree at $j,h$, so equality of their leading coefficients is equivalent to equality of the polynomials. Sort the intervals for $t_i$ by lower endpoint. If each upper endpoint lies strictly below the next lower endpoint, every pair is excluded. Every four-set occurs once, grouped by its two largest indices. With $n=2m$ this costs $O(n^3\log n)$ comparisons and $O(n^2)$ storage. The tests below exclude all
+$\sum_{m=6,8,\ldots,240}\binom{2m}{4}=53\,357\,171\,973$
+sets.
+
+At $q=0$ any displacement lies in $\ker T$. Independence excludes every nonzero displacement on at most four sites, and $F(z)<0$ excludes zero displacement. Theorem 1 gives attainability with five.
+
+For $q>0$ use the counting argument of \cite[Sec.~23]{p2}. Three moment columns are always independent. Each four-set $S$ has one vector $h_S$ supported there with $Th_S=(0,0,0,K_0)^\top$. Keep the positive roots of $F(z+qh_S)$ satisfying $z+qh_S>0$ and $E(z+qh_S)<0$. Their union is $\mathcal E_m$. Each polynomial has degree at most two and negative constant. At least one root qualifies: the first block $B$ of Section 9 (with the same list rule extended through 240) has $M(B,B)>0$, $E(B)<0$ and nonnegative entries. Thus $F(z+QB)$ has a positive root. Theorem 1 supplies the other cases.
+\end{proof}
+
+\section{Arithmetic audit and limits}
+The verification uses the same trial integers and node enclosure proof as Section 9. It checks height products and bounds the signed log derivatives by floor and ceiling sums. For each grid point $x$ put $a=\lfloor10^{18}x\rfloor$. The interval $[a-1,a+2]10^{-18}$ contains the certified box of radius $2\cdot10^{-20}$. The checks of the affine paths and of the minors both use these wider intervals. The data file \texttt{trials.json} maps each even order to the increasing list of $2m+3$ integers in units of $10^{-40}$. With $Q=10^{40}$, form the list of integer roots $r$ consisting of $0$, the even sites and $Q$, with multiplicities $m+3,m,2,\ldots,2,1$. At each odd integer site $y$ compare the products $\prod_r |y-r|^{w_r}$ across sites. Sum the floors and the ceilings of $w_r Q^2/(y-r)$ separately and check that both sums are strictly between $-10^{13}$ and $10^{13}$. Division by $Q$ gives the stated derivative test. Round the site integers down after division by $10^{22}$ for the wider boxes.
+
+\paragraph{Different evaluation of the cubic.}
+In the $X$ coordinate put $P_0^*(X)=X^{m+3}(X-1)^m(X-r)\prod_{j=2}^{m+1}(X-X_{a_{2j}})^2$. Recover the leading coefficient of $p$ as $-2/P_0^*(\beta)$ and differentiate via the critical-point product. Instead of storing the ordered matrix, form the Hermite polynomial
+\[
+ Z_f(X)=V(X)R_0(X)\sum_j\frac{\lambda_j f_j}{X-X_j}.
+\]
+The poles are removable. At each double site the local half second derivative is
+\[
+ \tfrac12 Z_f''(X_i)=V_iR_0(X_i)
+ \left[\lambda_i f_i(J_i+(R_0'/R_0)_i)
+ +\sum_{j\ne i}\frac{\lambda_j f_j}{X_i-X_j}\right].
+\]
+At $\beta$ evaluate the value and derivative of the rational sum before multiplication by the simple zero of $V$. Substitute in the expression of \cite[Appendix C]{p2}. For each affine path $f+qg$, evaluate the constant, the two ordered cross contributions plus the linear part, and the pure quadratic term. This avoids subtracting large function values at nearby arguments.
+
+\paragraph{Results.}
+The C++ program uses binary extended precision with at least 64 significand bits. Each elementary interval operation expands its extrema to adjacent representable values. Contraction of floating-point operations is disabled. The reference run checks finiteness, nonzero denominators and strict signs. In the window test, strict signs of all six coefficients are required separately at every order, before rounding any output. The program also checks the affine initialization, positivity and the signs of $E$. The rank loop aborts on any overlap. The root bracket calculation repeats the path calculation and brackets a positive root. The two programs share inputs and routines. The reduced rank test in Section 17 uses only site intervals.
+\paragraph{Scope.}
+The upper bound applies for all even $m\ge6$. The unconditional minimum in Theorem 2 is limited to the verified range. For larger orders the counting argument for positive increments applies by Section 14. No uniform lower bound for $|F(z)|$ is inferred from the two displaced signs. The two evaluations use the same polynomial theory and trial data.
+
+\paragraph{Extension from 202 through 240.}
+For the twenty additional even orders the trial grid and log residual tests are unchanged. The minimum gap exceeds $3\cdot10^{-6}$. Replace the frozen inverse norm bound by $333334$ and use a contraction ball of radius $10^{-21}$. The derivative bound is at most
+\[
+ 333334\cdot964\cdot2.1\cdot10^{-21}/(2.99\cdot10^{-6})^2<0.076
+\]
+and the initial step is below $7\cdot10^{-25}$. Hence the same wider boxes of Section 11 suffice. The C++ test verifies the midpoint and both path signs, using the positions of Section 9 for $m\ge10$. They account for $31\,892\,513\,674$ four-sets. 
+
+\section{A uniform bound on singular four-sets}
+Call a four-set singular when the four corresponding columns of $T$ in Section 10 are dependent. This condition is independent of the initial reciprocals. It is necessary for any nonzero four-site displacement at zero increment.
+
+\begin{theorem}
+For even $m\ge200$, any three sites extend to a singular four-set in at most eight ways. The total number of singular four-sets is $O(m^2)$. Thus their proportion is $O(m^{-2})$.
+\end{theorem}
+
+\begin{proof}
+We use the unit coordinate $x$ throughout. The rescaling does not affect quadratic interpolation. For $u<x<b$ put
+\[
+ A(x)=x^{m+2}(x-c)^m(x-u)^2 R(x),\quad
+ D(x)=(b-x)(1-x),\quad W(x)=A(x)D(x).
+\]
+By Section 5, after a common positive scaling the signed data $\kappa_i/d_i$ at sites above $u$ have values $\pm W(i)$. The sign depends on the site. The sole remaining datum is at $a_1$.
+
+\paragraph{Intersection count.}
+We show that $W'''$ has at most two distinct zeros on $(u,b)$. All roots of $A$ have real part at most $u$, and the same holds after differentiation: the real part of the logarithmic derivative is strictly positive to the right of the root half-plane. Thus $A,A',A'',A'''$ are positive there on the real axis. For $k=1,2$ let $g_k=A^{(k+1)}/A^{(k)}$. There are at least $m+2-k$ roots at zero, so $g_k\ge m$. For $d=x-u$ each root $\zeta$ of $A^{(k)}$ satisfies
+\[
+ |x-\zeta|^{-2}\le d^{-1}\Re(1/(x-\zeta)).
+\]
+Consequently $|g_k'|\le g_k/d$, $|g_k''|\le 2g_k/d^2$. Each of $U=1/g_2$ and $V=1/g_1$ satisfies
+\[
+ 0<U\le1/m,\qquad |U'|\le1/(md),\qquad |U''|\le4/(md^2)
+\]
+and likewise for $V$. The product rule gives
+\[
+ J=W'''/A'''=D+3D'U+6UV .
+\]
+If $b-x\ge6/m$, then $|D'|/D\le2/(b-x)$, so $J>0$. Otherwise $d>0.43$ since $b>0.97$ and $u<0.51$. There $|D'|\le2$, and
+\[
+ J''\ge2-\frac{12}{md}-\frac{24}{md^2}-\frac{60}{m^2d^2}>0 .
+\]
+Strict convexity on this last interval proves the claim.
+
+For any quadratic polynomial $P$ (including lower degrees), each of $W-P$ and $W+P$ therefore has at most five distinct zeros by three applications of Rolle's theorem. Including $a_1$, at most eleven signed data lie on $P$. The three fixed sites determine $P$, leaving at most eight other sites. In particular the number of singular sets containing $a_1$ is at most $8\binom{2m-1}{2}/3$, by counting triples containing that site.
+
+\paragraph{Localization.}
+For an ordered four-set $u<x_1<x_2<x_3<x_4<b$ define
+\[
+ w_i=\frac{W(x_i)}{\prod_{k\ne i}|x_i-x_k|},\quad
+ d=x_4-x_3,\quad B=b-x_4,\quad \delta=8\log(m)/m.
+\]
+Singularity forces $w_4\le w_1+w_2+w_3$ by the third divided difference. Since $A'/A\ge2m$ by its factors at zero and $c$, and each gap is at least $\eta$, canceling the shared gap yields
+\[
+ w_i/w_4\le\eta^{-4}\exp(-2m(x_4-x_i)),\qquad i<4.
+\]
+Thus $d<\delta$, since $3\eta^{-4}m^{-16}<1$. If $x_3-x_2<\delta$, the largest three sites lie in a span below $2\delta$. Otherwise the first two ratios sum to at most $\epsilon=2\eta^{-4}m^{-16}<m\eta/4$. The remaining ratio gives
+\[
+ 1-\epsilon\le w_3/w_4
+ \le e^{-2md}(1+d/B)^2(1+d/\delta)^2
+ \le e^{-3md/2}(1+d/B)^2 .
+\]
+Here the two factors in $D$ account for the first square and the two earlier gaps for the second. Since $\epsilon<1/2$ and $d\ge\eta$, $\log(1-\epsilon)\ge-2\epsilon\ge-md/2$. Hence $1+d/B\ge e^{md/2}$. Using $e^t-1\ge te^{t/2}$ for $t\ge0$ gives
+\[
+ \boxed{\quad B\le(2/m)e^{-md/4}.\quad}
+\]
+
+\paragraph{Counting terminal pairs.}
+Sites separated by $s$ original index steps are at distance at least $\sin^2(sh)\ge s^2/(25m^2)$ by Section 4. In the bin $k\le md<k+1$, the bound on $B$ gives at most $5\sqrt{2m}\,e^{-k/8}$ choices for $x_4$ by counting steps from $b$. For each, there are at most $5\sqrt{(k+1)m}$ choices for $x_3$. Summing over $k\ge0$ gives $O(m)$ pairs. Choose $x_1$ freely and apply the eight-completion bound to $x_2$. This gives $O(m^2)$ sets.
+
+\paragraph{Counting close triples.}
+Let $r$ be the number of steps from $x_4$ to $b$, and $s$ from $x_2$ to $x_4$. The angle sum $\theta_{x_2}+\theta_{x_4}$ is at least $0.70$, and its distance from $\pi$ is at least $(r+s)h$. Since $(r+s)h\le\pi/4$, both distances from the endpoints of $[0,\pi]$ are at least $(r+s)h/2$. The angle difference is at least $sh$. Thus
+\[
+ x_4-x_2=\sin(\theta_{x_4}+\theta_{x_2})\sin(\theta_{x_4}-\theta_{x_2})
+ \ge \frac{2s(r+s)h^2}{\pi^2}\ge\frac{s(r+s)}{40m^2}.
+\]
+A span below $2\delta$ implies $s\le\min(\sqrt{P},P/r)$ with $P=80m^2\delta$. For each $r$ there are at most $\min(P,P^2/r^2)$ choices for the pair $x_2,x_3$. Summing at $r\le\sqrt P$ and above gives $O(P^{3/2})$ triples. The completion bound now gives $O((m\log m)^{3/2})=o(m^2)$ four-sets in this case. Combining the three counts concludes the proof.
+\end{proof}
+
+\paragraph{Implication for zero increment.}
+For each even order in the analytic range, if $F(z)\ne0$, the minimum at zero is either four or five. Only a singular set can give four. For each such set take a generator $v$ of its three-row moment kernel. Singularity implies $\kappa\cdot v=0$. Intersect the open inequalities $z+tv>0$ and $E(z+tv)<0$ on the real line. Four changes suffice exactly when $F(z+tv)$ has a root in this interval on at least one such set. There are at most two candidate roots per set. If $F(z)=0$ the minimum is zero.
+
+The counting theorem limits the number of potentially successful supports. It does not assert an algorithm listing them in quadratic time. A probability statement would require a sampling rule. Even a single exceptional support could lower the minimum. The absence of singular sets at all higher orders remains open. Section 14 settles nonvanishing.
+
+\section{Exclusion near zero and small exceptional increments}
+
+\paragraph{A test even on a singular support.}
+Use $m\ge200$ and the notation of Sections 4--8 with $y=v$ and $L=L_v$. Suppose $F(z)\ne0$. Any four-site change $h$ with unchanged moments and $F(z+h)=0$ must satisfy
+\[
+ D(h)\ge N\min\left(1,\frac{|F(z)|}{4m^{21}N^2 L}\right)=:d_* .
+\]
+Indeed if $D(h)\le N$ then $P_1(h)\le m^6LD(h)$ and $P_1(z)\le m^{11}NL$. The linear term and both mixed terms are each at most $m^{21}NL D(h)$ in magnitude. The pure term is at most $m^{16}NL D(h)$. On four sites the moment kernel has entries proportional to $1/(d_i\prod_{j\ne i}(i-j))$. Thus each absolute moment weight is at least $\eta^2 D(h)/4$ by cancelling a shared gap. Every decreasing reciprocal must satisfy
+\[
+ |d_i|z_i>\eta^2d_*/4 .
+\]
+At zero increment both orientations have a decreasing entry, since $\kappa>0$. This excludes an orientation whenever even one of its decreasing entries fails the strict test. It is a necessary condition and does not decide all singular sets.
+
+\paragraph{A certified window when all minors are nonzero.}
+For each order of Theorem 2 let $\gamma$ be a positive lower bound for the minimum adjacent separation in the sorted lists of Section 10. Put $G_*=\max_{i\ne j}1/|X_i-X_j|$. Fix the two largest indices $j,h$ of a four-set. For $i<j$ let $v_i$ be supported on $S=\{i,j,h\}$ with entries
+\[
+ (v_i)_a=\frac1{d_a\prod_{b\in S\setminus\{a\}}(X_a-X_b)}\quad(a\in S).
+\]
+Its moment vector is $(0,0,1)$ and $\kappa\cdot v_i=t_i$ by interpolation. For the two earlier indices $i,k$, the unique displacement is $qK_0(v_i-v_k)/(t_i-t_k)$. Hence $D(\Delta)\le qR_*$ with $R_*=6K_0G_*^2/\gamma$. Write
+\[
+ M_*=\max_{ij}|M_{ij}/(d_i d_j)|,\qquad
+ H_*'=\max_i|\ell_i/d_i|+2M_*D(z).
+\]
+Direct expansion proves
+\[
+ \frac{|F(z+\Delta)-F(z)|}{|F(z)|}\le
+ q\frac{H_*'R_*}{|F(z)|}+q^2\frac{M_*R_*^2}{|F(z)|}.
+\]
+
+The window test bounds the two coefficients above by $2^{e_1},2^{e_2}$, respectively, and chooses $p$ with $e_1-p,e_2-2p\le-2$. Thus $0\le q\le2^{-p}$ forces five changes. The root bracket test uses the positive first direction $B$ of Section 9, normalized there in code by $K_0$. Its quadratic has negative constant and positive leading term. The unique positive root $q_B$ is enclosed by strict endpoint signs. It need not be the first exception. Examples are
+\[
+\begin{array}{r|rrr}
+m&p&\text{lower bound on }q_B&\text{upper bound on }q_B\\\hline
+6&29&2^{-6}&2^{-5}\\
+100&715&2^{-663}&2^{-662}\\
+200&1474&2^{-1416}&2^{-1415}\\
+240&1780&2^{-1720}&2^{-1719}
+\end{array}
+\]
+
+\begin{theorem}
+For every even $m\ge200$, either $F(z)=0$, or the minimum is four at some increment
+\[
+ 0<q<1029m^{22}(0.44)^{m-2}.
+\]
+Consequently there is no interval $[0,\delta]$ with $\delta>0$ on which the minimum is five simultaneously for all sufficiently large even orders.
+\end{theorem}
+\begin{proof}
+Suppose $F(z)\ne0$. Choose the block $B$ of Section 3 with leading sign opposite to $F(z)$. Return to the normalization $\kappa\cdot B=1$. Use $L=L_y$ and $l=L_t$ for this block. Take $a=m^{15}N\sqrt{Ll}$. Split $z=z_-+z_+$ at $t$. As in Section 7, $M(B,z_+)$ reinforces the leading term. Now $P_1(z_-)\le m^{10}Nl$, $P_1(z)\le m^{11}NL$. Sections 5--8 yield
+\[
+ |F(z)|\le3m^{26}N^2L,\quad
+ |\ell(B)+M(z,B)+M(B,z_-)|\le3m^{24}N.
+\]
+Since $\sqrt{l/L}<m^{-26}$, multiplying the latter by $a$ gives at most $3m^{13}N^2L$. The leading magnitude is at least $a^2/(m^2l)=m^{28}N^2L$. Thus $F(z+aB)$ has the opposite sign. The open segment preserves positivity, the moments and $E<0$. Three changes cannot increase $K$ at fixed moments. Finally $K_0\ge NL_v$, $L/L_v\le\eta^{-2}$ by the residual formula, and $l/L\le420m^6(0.44)^{2m-4}$. Thus the root satisfies $q<a/K_0\le49\sqrt{420}\,m^{22}(0.44)^{m-2}$. If $F(z)=0$ the minimum at zero is already zero. The displayed upper bound tends to zero, proving the last assertion in either case.
+\end{proof}
+
+\section{The initial sign at every order}
+\begin{theorem}
+For every even $m\ge6$ the midpoint satisfies $F(z)<0$. For $m\ge200$ we have
+\[
+ -F(z)>m^{-14}N^2 L_v.
+\]
+Consequently the four-change exception in Theorem 4 exists unconditionally. For every order, the minimum at positive increments is five outside a nonempty finite set of at most $2\binom{2m}{4}$ values, and four on that set.
+\end{theorem}
+\begin{proof}
+Sections 9--11 cover the finite range. Assume $m\ge200$. We combine the cutoff term with the rows of the quadratic before estimating absolute values. This leaves a rational function whose double pole at $b$ controls every column to the right of $s$.
+
+\paragraph{Endpoint and residual bounds.}
+Throughout this section $x$ is in the unit coordinate. Write $\rho=R'/R$. All roots $\zeta$ of $R$ satisfy $|\zeta|<u$. Indeed $\Re\zeta<u$ by Section 5. If $|\zeta|\ge u$, each factor in $|P_0(\zeta)|$ is at least as large as its counterpart at $u$, with strict inequality for the endpoint factor. This contradicts $1-p_m(\zeta)=2$. Summing real parts of reciprocal differences gives
+\[
+ 1.32m<2m/(x+u)\le\rho(x)\le2m/(x-u),\qquad
+ |\rho'(x)|\le\rho(x)/(x-u)\quad(u<x\le1).
+\]
+For the lower bound use $\Re(1/(x-\zeta))\ge1/(x+u)$ on that disk.
+
+We need $1-b<0.65/m^2$. Divide $1-p_m$ by
+$w=(x^{m+3}(x-c)^m)/(1-c)^m$. The quotient $Q$ is a polynomial of degree $n=2m+1$ on $[c,1]$, with values strictly above two at the $m+1$ odd sites from $u$ to $b$, zero at the intervening even sites and zero at 1. Compare it with $T(x)=1-T_n(2(x-c)/(1-c)-1)$, where $T_n$ is the Chebyshev polynomial. If $Q'(1)>T'(1)$, add $\epsilon(1-x)$ to $T$ for small positive $\epsilon$, retaining this derivative inequality. The difference $Q-T-\epsilon(1-x)$ alternates strictly at those $2m+1$ sites, is negative just before 1 and vanishes at 1. This exceeds its degree in distinct zeros. Hence $p_m'(1)\ge2n^2/(1-c)$.
+
+Write
+\[
+ f=|p_m'|/\sqrt{1-p_m^2},\qquad
+ J=(1-x)f^2\propto x^{m+1}(x-c)^{m-2}/R(x)
+\]
+using removable limits as in \cite[Sec.~22]{p2}. Then $J(1)=p_m'(1)/2\ge4m^2$ and $(\log J)'\le3.2m$ on $[0.97,1]$. If $1-b\ge0.65/m^2$, the phase integral $\int_b^1 f=\pi$ is at least $4\sqrt{0.65}\exp(-1.6\cdot0.65/m)>\pi$, a contradiction.
+
+\paragraph{Combining the cutoff and the matrix.}
+Let $\tau_b=H H_*(\beta)/(r(\beta-U))$ denote the constant term of $\tau$. Write $\ell^b_j$ for the linear coefficient of Section 2 with $\tau_b$ replacing $\tau$. Define
+\[
+ w_i=d_i(i-c)(1-i)(i-u),\qquad
+ q_j=\lambda_j\frac{j-c}{u-j}=\frac{-2(\beta-X_j)\kappa_j}{Hg(\beta)}>0.
+\]
+Here $q_j$ is a column weight. Put $P_x=p_m'''/(2p_m'')$ at the simple critical sites and
+\[
+ D_j^*=\sum_{i\in I\setminus\{j\}}\frac1{j-i}
+ +\frac12\frac{g_n'(j)}{g_n(j)}-\frac13 P_x(j).
+\]
+For $z$ we have exactly (and likewise with any replacement preserving the moments, keeping $\tau_b$ fixed)
+\[
+ F(z)=C_0+\ell^b(z)+c^{-2}\sum_j q_j z_j
+ \left[w_j z_j D_j^*+\sum_{i\ne j}\frac{w_i z_i}{i-j}\right]. \tag{4}
+\]
+Indeed $\tau-\tau_b=\sum_i d_i z_i(X_i-1)(r-X_i)/r$. The off-diagonal combination uses
+\[
+ -\frac{X_i-1}{X_i-X_j}+\frac{U-1}{U-X_j}
+ =\frac{(X_j-1)(X_i-U)}{(X_i-X_j)(U-X_j)}.
+\]
+On the diagonal use $d_iG_i\lambda_i=h_i^3p''(X_i)$. Adding the cutoff changes the logarithmic derivative by $1/(X_i-U)-1/(X_i-1)$, giving $cD_i^*$ after extracting the common factor.
+
+\paragraph{Exact column reduction.}
+Set $P_I(x)=\prod_{i\in I}(x-i)$, $A(x)=x(x-c)(x-u)R(x)^2$. For a positive constant $T$ the rational function
+\[
+ Y(x)=-T\frac{P_I(b)}{R(b)}\,\frac{R(x)}{P_I(x)(x-b)^2}
+\]
+has residues $w_i$ at $i\in I$. To see this, factor $1-p_m^2$ and $(p_m')^2$ to obtain the rational identity for $f^2$ above, using $f^2=(p_m')^2/(1-p_m^2)$ also at $a_1$ by continuation. There $R(a_1)>0$ by the exact double contact, and the curvature magnitudes equal the limits of $f^2$. The derivative product gives, with a common positive constant $C$,
+\[
+ |P_I'(i)|=\frac{C}{i(i-c)(i-u)(1-i)(b-i)R(i)},\qquad
+ P_I(b)=\frac{C}{b(b-c)(b-u)(1-b)R(b)}.
+\]
+The signs follow from the order of the roots. Substitution in the formula for $d_i$ in Section 4 gives $|d_i|\propto iR(i)^2/(b-i)$ also at $a_1$, proving the residue claim by alternation. In particular for $j>u$,
+\[
+ |w_j|=\frac{T}{1-b}\frac{A(j)}{A(b)}\frac{1-j}{b-j}.
+\]
+The principal part of $Y$ at $b$ is $-T/(x-b)^2+TH_b^*/(x-b)$ with $H_b^*=P_I'(b)/P_I(b)-\rho(b)$. There is no polynomial part. Equating constant Laurent coefficients at $j>u$ gives the unit column
+\[
+ C_j^*=w_jD_j^*+\sum_{i\ne j}\frac{w_i}{i-j}
+ =w_j K_j^*-T\left[\frac1{(b-j)^2}+\frac{H_b^*}{b-j}\right],
+\]
+where $K_j^*=D_j^*+\sum_{i\ne j}(j-i)^{-1}-\rho(j)-2/(b-j)$.
+At any of the sites above $u$, including $b$, Taylor expansion gives
+\[
+ P_x(x)=\tfrac34[(m+1)/x+(m-2)/(x-c)+1/(1-x)-\rho(x)] .
+\]
+This follows by expanding $f^2$ at a simple critical point, for which $(\log f^2)'=2p_m'''/(3p_m'')$.
+
+Combining with the logarithmic derivative of the critical-point product yields
+\begin{align*}
+ K_j^*&=\frac{3}{4(1-j)}-\alpha(j),&
+ H_b^*&=\frac{3}{4(1-b)}-\delta(b),\\
+ \alpha(x)&=\frac{3(m+3)}{4x}+\frac{3m}{4(x-c)}
+             +\frac{3}{2(x-u)}+\frac94\rho(x),\\
+ \delta(x)&=\frac{m+5}{4x}+\frac{m+2}{4(x-c)}
+             +\frac1{x-u}+\frac74\rho(x).
+\end{align*}
+In particular $\delta(b)<9m$ and $(1-b)H_b^*>0.72$.
+
+\paragraph{Pole domination.}
+We claim for every site $u<j<b$ in $I$ that
+\[
+ \frac{A(j)}{A(b)}\,|3/4-(1-j)\alpha(j)|\le (1-b)H_b^*. \tag{5}
+\]
+For $j<0.9$ use $\alpha(j)\le m^4$ by spacing and $A(j)/A(b)\le e^{-2.64m(b-j)}$. For $0.9\le j<0.95$ use $\alpha(j)\le15m$ and $b-j>0.049$. Both products are below $0.01$ at 200 and decrease thereafter.
+
+For $j\ge0.95$, the bound on $|\rho'|/\rho$ implies
+$0.88\rho(j)\le\rho(x)\le1.12\rho(j)$ for $j\le x\le b$, by integration using $(1-u)/(0.95-u)\le0.49/0.44$. Thus $\alpha(j)\ge\delta(b)$, proving (5) when the expression inside the absolute value is nonnegative. Otherwise set $t=(1-j)\rho(j)$. The preceding bounds give
+\[
+ \alpha(j)/\rho(j)\le4.15,\quad
+ (1-b)\rho(j)<0.015,\quad A(j)/A(b)\le e^{-1.76(t-0.015)} .
+\]
+Indeed the first bound follows from
+$2.25+[0.75(1.015/0.95+1/0.45)+1.5/(200\cdot0.44)]/1.32<4.15$.
+The maximum of $(4.15t-0.75)e^{-1.76(t-0.015)}$ is
+\[
+ \frac{4.15}{1.76}\exp[-1-1.76(0.75/4.15-0.015)]<0.66.
+\]
+This proves (5), leaving $C_j^*\le-T/(b-j)^2$.
+
+\paragraph{The midpoint and the error terms.}
+In (4), for $j>s$ the only change inside the unit column is
+$w_s(z_s-1)/(s-j)<0$. In particular the negative contribution from $v$ alone has magnitude at least
+\[
+ c^{-2}q_v T/(b-v)^2
+ \ \ge\ q_v |w_v|\,\frac{1-b}{(1-v)(b-v)}
+ \ \ge\ \frac{2}{729}\cdot0.2\,\eta^3 N^2 L_v .
+\]
+Here $|Hg(\beta)|<729$, $q_v\ge2\eta\kappa_v/729$, $A(v)\le A(b)$, and $(v-c)(v-u)>0.2$. The displayed bound exceeds $3m^{-14}N^2L_v$.
+
+The constant $C_0$ is negative. Indeed dividing by $B_b p''(\beta)c>0$ gives
+\[
+ -\frac{m/2+1}{b}-\frac{m-1}{2(b-c)}-\frac1{2(b-u)}-\frac12\rho(b)
+\]
+by the same logarithmic derivative calculation. To bound the linear term use
+$H R_0(\beta)=Hg(\beta)(\beta-1)/(\beta-U)$ and the formulas of Section 8. Direct cancellation gives
+\[
+ |\ell^b_j|/\kappa_j\le
+ \frac{2|\beta-1||X_j-U|}{(\beta-U)|X_j-1|}
+ \left|\frac1{\beta-1}-\frac1{\beta-U}-\frac1{\beta-X_j}\right|
+ +\frac{2(U-1)|\beta-X_j|}{(\beta-U)^2|X_j-1|}
+ \le m^9 .
+\]
+Here $\beta-U>0.46$ and all inverse gaps are bounded by $7m^2$. We refine the bound on $P_1(z)$. For $i>u$, multiplication of the two residual formulas in Section 5 cancels $b-i$ and yields $\kappa_i/\kappa_v\le1/(1-v)\le1/\eta$. For the three early columns $J_0=\{a_1,a_4,s\}$ the restriction $z^0$ of $z$ to those sites satisfies $P_1(z^0)\le m^{-42}NL_v$ by (2) with $y=v$ and $D(z)\le m^5N$. Thus $P_1(z)\le m^4 NL_v$.
+
+Finally $N\ge m^{32}$. In the lower bound of Section 5 use $v\ge0.97$ and $4T(v)\ge1.82$ instead of $0.8$ and $1.52$ respectively. The resulting lower bound for $N/m^{32}$ exceeds one at 200 and grows thereafter since $(201/200)^{40}<1.82^2$. Hence $|\ell^b(z)|\le m^{-19}N^2L_v$.
+
+For $J_0$ use the original ordered rows. The combined quadratic contribution on these columns is $M(z,z^0)-(\tau-\tau_b)E(z^0)$. Its magnitude is bounded by
+\[
+ (m^{15}+2m^{14})N P_1(z^0)\le 2m^{-27}N^2L_v,
+\]
+by Sections 7--8, $|\tau_b|\le m^6N$ and $|E_j|\le m^8\kappa_j$. These errors leave the asserted margin. Section 10's positive-increment count needs only $F(z)\ne0$: a singular four-set cannot increase $K$ and each nonsingular set supplies at most two roots. Theorem 4 and the finite checks give nonemptiness.
+\end{proof}
+
+\paragraph{Consequences for fixed baseline.}
+For each even $m\ge6$, the minimum at zero is four or five. Section 17 extends the verified range through 300. For larger orders Section 13 now gives $d_*\ge N/(4m^{35})$. In particular, in any four-site solution at zero every decreasing entry satisfies
+\[
+ |d_i|z_i > \frac{\eta^2 N}{16m^{35}} .
+\]
+For $i>u$, $i\ne s$, the residual formula gives $|d_i|/N\le e^{-2.64m(v-i)}$. Thus any such decreasing entry lies within $\log(784m^{39})/(2.64m)$ of $v$. The early site $a_1$ is excluded by the early weight bound of Section 5. The special entry $s$ is exempt because its initial reciprocal is increased. This restricts the possible orientations of a singular set without ruling out all such sets.
+
+\paragraph{Diagnostic check.}
+The supplementary interval calculation compares the unit-column formula with direct summation for every column above $s$ in the 118 orders through 240. All 28,674 differences enclose zero. All reduced columns are strictly negative, and the reassembled expression (4) agrees within intervals with the original evaluation. The check in \texttt{columns.cpp} shares the input boxes and the mathematical definitions. The proof for $m\ge200$ uses the analytic bounds above.
+
+\section{Opposite changes near the right endpoint}
+
+\begin{theorem}
+For even $m\ge300$, suppose a four-site solution exists at $q=0$. Put
+\[
+ a_m=\frac{\log(784m^{39})}{2.64m},\qquad e_m=\frac{5\log m}{m}.
+\]
+There are two distinct changed sites $i,j$, both above $s$, such that
+\[
+ h_i<0<h_j,\qquad v-i<a_m,\qquad v-j<a_m+e_m,
+\]
+where $h$ is the displacement of the reciprocals. In particular $s$ cannot be the only decreasing site.
+\end{theorem}
+\begin{proof}
+Write the support as $x_1<x_2<x_3<x_4$. The unsigned contributions to the baseline change are proportional to
+\[
+ w_r=L_{x_r}/\prod_{k\ne r}|x_r-x_k|
+\]
+by Section 13. Their signs are the signs of $h_{x_r}$, determined up to simultaneous reversal by alternating signs divided by $d_{x_r}$. Both signs occur.
+
+First, on the sites above $s$, both $L_x$ and $L_x/(x-a_1)$ exceed their values at $s$. To see this, use the positive continuous extension $W$ of Section 12 with the appropriate scale. Up to $0.9$ its log derivative is at least $2m-1/(b-x)-1/(1-x)$, exceeding $1/(x-a_1)$ since $s-a_1>0.075$. Above $0.9$ use
+$L_s/L_x\le\eta^{-2}e^{-2m(0.9-0.64)}<0.075$.
+
+Suppose only $s$ decreases. The adjacent site $a_4$ cannot occur: it would have the same displacement sign as $s$. Thus either $s=x_1$ or $x_1=a_1$ and $s=x_2$. In the first case $w_1<w_2$, by cancelling the shared gap and using $L_s<L_{x_2}$. In the second case
+\[
+ \frac{w_2}{w_3}
+ =\frac{L_s/(s-a_1)}{L_{x_3}/(x_3-a_1)}
+   \frac{x_4-x_3}{x_4-s}<1 .
+\]
+Neither allows baseline balance. By Section 14 some ordinary decreasing site $i$ must therefore satisfy $i>v-a_m>0.68$.
+
+We record the special left-site estimate used here and below. Log differentiation of $P_0$ at $a_1$ gives $(m+3)/a_1\le(3m+1)/(c-a_1)$, so $a_1\ge c/4$. In particular $u/a_1<17$ and $u-a_1>0.075$ by Section 4. Equality of $P_0$ at $a_1,u$ gives
+\[
+ [T(a_1)/T(u)]^m
+ \le17^3(0.925)^{2m+1},
+\]
+since every root $t$ to the right of $u$ contributes the ratio $(t-u)/(t-a_1)<0.925$ per multiplicity. Hence for every site $x>u$,
+\[
+ L_{a_1}/L_x\le 60m^4\eta^{-3}
+ [17^3(0.925)^{2m+1}]^{2-2/m}<1 .
+\]
+Here we used Section 4 and $T(x)>T(u)$. The bound decays faster than every inverse power. The last inequality follows already by replacing the bracketed power by $17^6(0.925)^{4m-3}$ at 300 and comparing adjacent ratios.
+
+Now $e_m<0.096$ and $a_4<a_7<0.57<i-e_m$. For any site $x\le i-e_m$ above $u$ the residual formula gives
+$L_x/L_i\le\eta^{-2}e^{-2me_m}$. This also holds at $a_1$ by comparison with $a_4$. Cancelling a shared gap in the four-site weights, all such sites together contribute at most $3\eta^{-4}m^{-10}<1$ times the contribution at $i$. At least one increasing site must therefore exceed $i-e_m$, which is above $s$.
+\end{proof}
+
+\paragraph{Interpretation.}
+The special midpoint entry may still decrease alongside another site. The theorem forces two opposite changes in a band of width $O(\log m/m)$, containing $O(\sqrt{m\log m})$ sites by angular spacing. This is a restriction on feasible displacements. The next count applies even to singular sets on which no feasible displacement exists.
+
+\section{A sharper count of singular supports}
+\begin{theorem}
+The number of singular four-sets is $O((m\log m)^{3/2})$. Their fraction among all four-sets is $O(m^{-5/2}(\log m)^{3/2})$.
+\end{theorem}
+\begin{proof}
+We give an asymptotic argument, so all subsequent estimates may assume sufficiently large $m$. Use $w_i$ from Section 15 and $\delta=8\log(m)/m$. By the left-site bound just proved, $w_1/w_4$ is smaller than every inverse power if $x_1=a_1$, even after multiplying by $\eta^{-2}$ for the two uncancelled gaps. Thus the localization proof in Section 12 still gives $d=x_4-x_3<\delta$ in every case. The count there for $x_4-x_2\le2\delta$ applies unchanged: $x_2>u$ and the possible fourth point includes $a_1$ in the eight-completion bound.
+
+Assume $D=x_4-x_2>2\delta$. The two preceding weight ratios sum to at most $\epsilon=m^{-6}$ by the Section 12 estimates, since $x_3-x_2>\delta$. Therefore $|w_3/w_4-1|\le\epsilon$ and the two largest-index contributions must have opposite signs. In particular $x_3,x_4$ have the same original index parity. Put $y=x_4$, $x=x_3$, $g=\log W$ and
+\[
+ S_y(x)=\frac{g(y)-g(x)}{y-x}.
+\]
+Taking logarithms gives
+\[
+ \left|S_y(x)-\sum_{i=1}^2\frac{\log(1+d/(x-x_i))}{d}\right|
+ \le2\epsilon/d .
+\]
+Each logarithmic quotient lies between $1/(y-x_i)$ and $1/(x-x_i)$. Since $d\ge\eta$,
+\[
+ 0<S_y(x)\le 5/D.
+\]
+If $b-y\ge2/m$, then $g'\ge m$ throughout $[x,y]$, contradicting this bound. Hence only $O(\sqrt m)$ choices of $y$ occur.
+
+On $[b-2/m-\delta,b)$ the contribution of $\log A$ to $g''$ is bounded above by $O(m)$, using $|\rho'|\le\rho/(x-u)$ from Section 14. The term $\log(b-x)$ alone contributes at most $-(2/m+\delta)^{-2}$. Thus uniformly there
+\[
+ g''\le -c_0m^2/\log^2 m,\qquad
+ S_y'(x)=\int_0^1(1-t)g''(x+t(y-x))\,dt
+ \le -c_0m^2/(2\log^2 m)
+\]
+for some $c_0>0$. Since $g'(x)\ge S_y(x)>0$ and $(\log A)'=O(m)$ there, $b-x\ge c_1/m$ for some $c_1>0$. Between any two eligible $x$ the coordinate derivative $\sin(2\theta)$ is therefore bounded below by a positive constant times $m^{-1/2}$. Consecutive eligible sites are at least $c_2m^{-3/2}$ apart.
+
+For fixed $y,x_2$ the admissible secant interval has length $5/D$. The number of $x$ is consequently
+\[
+ O\left(1+\frac{\log^2 m}{\sqrt m\,D}\right).
+\]
+For fixed $y$, at most $5m\sqrt{2t}$ sites have $t\le D<2t$. Summing over dyadic $t$ starting at $2\delta$ gives $\sum_{x_2}1/D=O(m/\sqrt\delta)$. Thus there are $O(m\log^{3/2}m)$ pairs $x_2,x_3$ for each $y$. Multiply by $O(\sqrt m)$ and by at most eight completions for $x_1$. This proves the bound.
+\end{proof}
+
+\section{A reduced rank calculation}
+
+For the unit-coordinate test the signed data $f_i=\kappa_i/d_i$ may be replaced by
+\[
+ \widetilde f_i=-\frac{i^{m+1}(i-c)^{m-1}(i-u)}
+ {\prod_{j\in I\setminus\{i\}}(i-j)} .
+\]
+Indeed $f_i=p''(X_i)/(2V_i X_i)$. Substituting the derivative product and cancelling the factor at $b$ and one copy of each gap leaves the displayed expression up to a common positive constant. This form avoids evaluating either the initial cubic or the mass coefficients in a rank test.
+
+Use zero-based indices in $I$ for the code. For fixed top indices $j<h$ let $\Delta$ be a lower bound on every site gap. If
+\[
+ |\widetilde f_h|>3\Delta^{-2}\max_{i\le j}|\widetilde f_i|,
+\]
+all four-sets with these two largest indices are nonsingular. This follows by cancelling the shared gap in the ratio of each earlier absolute summand of the third divided difference to the last one. Each ratio is then strictly less than $1/3$. In the remaining groups we sort second divided differences as in Section 10. In interval arithmetic an inconclusive first test falls through to sorting. Any overlap after sorting stops the calculation.
+
+\begin{theorem}
+For each even $6\le m\le300$, the minimum at zero increment is five.
+\end{theorem}
+
+\begin{proof}
+For $m\le240$ we use the same node boxes as Section 11. For $242\le m\le300$ the integer grid is unchanged, the gaps exceed $1.8\cdot10^{-6}$, and the same height and log derivative residual bounds are checked. The frozen inverse norm is at most $555556$. With radius $10^{-21}$ the initial step is below $1.12\cdot10^{-24}$ and the derivative bound is
+\[
+ 555556\cdot1204\cdot2.1\cdot10^{-21}/(1.79\cdot10^{-6})^2<0.44.
+\]
+Thus the widened input intervals of Section 11 suffice throughout. The reduced calculation excludes all $\sum_{m=6,8,\ldots,300}\binom{2m}{4}=162\,668\,231\,234$ four-sets. Theorem 5 excludes the unchanged vector and Theorem 1 gives the matching upper bound. No new computation of the cubic is required for the added orders.
+\end{proof}
+The test covers the fixed baseline. The numerical positive-increment windows of Section 13 remain limited to the original 118 orders. The bound in Section 16 concerns exact singular sets, not the running time of this interval test.
+
+\clearpage\section{An exclusion zone at the right endpoint}
+We now work only at $q=0$. In Sections 18--21 the entries of a displacement are written $h_i$ locally, distinct from the fixed cardinal coefficients in Section 1. Site subscripts refer to the actual unit coordinates unless explicitly ordered by distance. All asymptotic constants are independent of the support. The goal is to control the cubic even when the rank test fails.
+
+\begin{theorem}
+There are constants $c_0,\epsilon>0$ such that for all sufficiently large even $m$,
+\[
+ -F(z)\ge c_0 N\kappa_v m^{-1/2}.
+\]
+If $z+h>0$ preserves $\mathcal D$ and $K$ and changes at most four sites, all in $b-i\le\epsilon m^{-11/10}$, then $F(z+h)<0$. In particular no such support cancels the cubic, even if its four columns are dependent.
+\end{theorem}
+
+\begin{proof}
+All comparison constants in this section are independent of the order and support. Write $t_i=m^2(b-i)$, $B=m^2(1-b)$ and $T=\max t_i$ on the changed set. We may take exactly four changes since the first three moment rows are independent on smaller sets. Initially assume $T\le m^{9/10}$.
+
+\paragraph{Scales and counting.}
+Section 14 and spacing give $1/7\le B\le0.65$ and $t_i\ge1/7$. In fact $t_v\asymp1$. To see the upper bound, the phase integral from $v$ to 1 is $2\pi$. On $[1-4/m^2,1]$, Section 14 gives $J(x)\ge4m^2 e^{-12.8/m}$. Integrating $\sqrt{J/(1-x)}$ on that interval exceeds $2\pi$ for large $m$.
+
+There are $O(\sqrt Y)$ sites with $t_i\le Y$ by the angular spacing of Section 4. Moreover,
+\[
+ |t_i-t_j|\gtrsim \sqrt{\max(t_i,t_j)}\quad(i\ne j),\qquad
+ \sum_{j\ne i}\frac{1}{|t_i-t_j|}\lesssim \frac{\log m}{\sqrt{t_i}} .
+ \tag{6}
+\]
+Indeed, for $i<j$, the factor $\sin(\theta_i+\theta_j)$ in the difference of squared sines is bounded below by a constant times $\sqrt{1-i}$, since $a_1\ge c/4$. The other sine is bounded below by a constant times the index difference divided by $m$. Keeping the index difference yields the harmonic sum.
+
+For $t_i\le2m$ and $i\in I$, Section 5 gives
+\[
+ |d_i|\asymp N/t_i,\qquad L_i\asymp L_v t_i^2,\qquad
+ \kappa_i\asymp \kappa_v t_i.
+ \tag{7}
+\]
+Indeed the ratios of the factors raised to powers of order $m$ and of $R$ stay bounded above and below on this interval by their log derivative bounds. Also $m^2(1-i)=t_i+B\asymp t_i$.
+
+\paragraph{A lower bound from many columns.}
+Use $w_i,q_i,D_i^*$ of Section 14. In the units $c^{-2}N\kappa_v/m^2$ for the quadratic part of (4), the row and column weights at the midpoint and the matrix are
+\[
+ R_i^0=\frac{m^2 w_i z_i}{N},\qquad Q_i^0=\frac{m^2 q_i z_i}{\kappa_v},\qquad
+ H_{ij}=\begin{cases}1/(t_j-t_i)&i\ne j,\\D_i^*/m^2&i=j.\end{cases}
+\]
+For $j>s$, $Q_j^0\lesssim t_j^2$ globally: in the product of the residual formulas for $\kappa_j$ all factors other than $1-j$ increase up to $v$. The same bound holds at the three early sites by the estimate on $P_1(z^0)$ in Section 14. For $t_j\le2m$ we have $Q_j^0\asymp t_j^2$ by (7), and $|H_{jj}|\lesssim1/t_j$ by substitution of $P_x$ into $D_j^*$, which gives $D_j^*=1/(b-j)+O(m)$ there.
+
+Consider $m\le t_j\le2m$. There are at least a constant times $\sqrt m$ sites of odd original index in this band. Indeed $J\gtrsim m^2$ there by integrating the upper bound on $(\log J)'$ back from 1, so the phase integral is $\gtrsim\sqrt m$. Consecutive sites correspond to phase differences $\pi$. For each such odd site $w_j>0$ and $K_j^*<0$ by the formula for $\alpha$ in Section 14. The negative simple-pole contribution alone gives
+\[
+ \sum_i R_i^0 H_{ij}\le -\frac{T_{\rm pole}H_b^*}{N(b-j)}
+ \le -c_1/t_j
+\]
+where $c_1>0$. Here $T_{\rm pole}$ denotes the constant in Section 14. The residue identity at $v$ gives $T_{\rm pole}/(1-b)\asymp N/m^2$ by (7), $t_v\asymp1$ and $A(v)/A(b)\asymp1$. The midpoint correction is negative. Each selected column contributes at most $-c_2m$ in scaled units. All other columns above $s$ are negative. The early columns and linear term are $o(1)$ in these units by Section 14, and $C_0<0$. This proves the first assertion.
+
+\paragraph{Size of a feasible displacement.}
+Order the four sites by increasing $t_1<t_2<t_3<t_4=T$, relabeling locally. Put $y_i=d_i h_i/N$, $p_i=|y_i|t_i$. We claim
+\[
+ \sum_i |y_i|t_i^2\lesssim T,\qquad
+ p_i\lesssim\min(\sqrt{t_i},T/t_i).
+ \tag{7a}
+\]
+A decreasing entry has $|h_i|<1$ because the initial reciprocals are one here. Its contribution to $\sum\kappa_i |h_i|$ is $O(\kappa_v T)$. The increasing entries contribute the same sum as the decreasing ones since $K$ is fixed. This proves the first bound and $p_i\lesssim T/t_i$. Also $p_i\lesssim1$ on decreasing entries and at site 4.
+
+By interpolation $|y_i|$ is proportional to $1/\prod_{k\ne i}|t_i-t_k|$. Thus $|y_1|<|y_2|$ and $|y_4|<|y_3|$. The function representing $L$ in this coordinate is proportional to
+\[
+ t(t+B)A_{12}(b-t/m^2)
+\]
+where $A_{12}$ is the function of Section 12. Its log derivative in $t$ is $1/t+1/(t+B)-O(1/m)>0$ since $T=o(m)$. Therefore $L_2|y_2|>L_1|y_1|$. Also $L_3|y_3|>L_4|y_4|$: both ratios $(t_4-t_k)/(t_3-t_k)$ for $k=1,2$ exceed $t_4/t_3$, whereas $L_4/L_3<(t_4/t_3)^2$. Balance forces $h_2,h_3$ to have opposite signs.
+
+If $h_3<0$ then
+\[
+ |y_2|=|y_3|\frac{(t_3-t_1)(T-t_3)}{(t_2-t_1)(T-t_2)}
+ \lesssim 1/\sqrt{t_2}
+\]
+by (6), and $|y_1|<|y_2|$. If $h_2<0$, the first two bounds follow immediately. For $t_3\ge T/2$ use $p_3\lesssim T/t_3$. Otherwise the reciprocal ratio gives $|y_3|\le2|y_2|t_2/t_3$. This proves (7a).
+
+\paragraph{Perturbing the rows.}
+Write $r_i=m^2 w_i h_i/N$ and $q'_j=m^2 q_j h_j/\kappa_v$. On the support,
+\[
+ |r_i|\lesssim p_i,\qquad |q'_i|\lesssim p_i t_i^2\lesssim Tt_i.
+\]
+Because $\sum_i y_i t_i^k=0$ for $k=0,1,2$ and
+$r_i=y_i(t_i+B)(b-c-t_i/m^2)(b-u-t_i/m^2)$, (7a) gives
+\[
+ |\sum r_i|\lesssim T^2/m^4,\qquad
+ |\sum t_i r_i|\lesssim T^2/m^2 .
+\]
+For the original column weights we obtain
+\[
+ \left|\sum_{ij}r_i H_{ij}Q_j^0\right|
+ \lesssim T^2/m+T^{3/2}\log m+T.
+ \tag{8}
+\]
+Indeed for $i\ne j$ expand
+\[
+ \frac1{t_j-t_i}=\frac1{t_j}+\frac{t_i}{t_j^2}
+                   +\frac{t_i^2}{t_j^2(t_j-t_i)}.
+\]
+Sum the first two terms over all pairs, including the diagonal, using $\sum Q_j^0/t_j=O(m^3)$ and $\sum Q_j^0/t_j^2=O(m)$. Correcting the diagonal and adding its actual contribution costs $O(\sum p_i t_i)=O(T)$. The final term is bounded by (6) by a constant times $\sum_i p_i t_i^{3/2}\log m\lesssim T^{3/2}\log m$.
+
+The term $\sum r_i H_{ij}q'_j$ summed over both changed indices is $O(T^{5/3})$. On the diagonal it is bounded termwise by $O(p_i^2t_i)$, which is $O(T^{4/3})$ by (7a). For off-diagonal pairs with larger coordinate $t$ and smaller below $t/2$, use $p_i\lesssim T^{1/3}$ and the gap at least $t/2$ to get $O(T^{4/3})$. For comparable coordinates use (6) to get
+\[
+ O\left(\min(\sqrt t,T/t)^2 t^{3/2}\right)=O(T^{5/3})
+\]
+by splitting at $t=T^{2/3}$.
+
+\paragraph{Conclusion.}
+Equation (4) holds with $z+h$ since the moments, hence the cutoff, are unchanged. Keep the original rows and the new columns first. All columns above $s$ retain their negative signs by positivity. The selected band is unchanged because $T<m$, so its negative contribution in scaled units remains at least $c_3m^{3/2}$ in magnitude. The early columns have not changed. The linear variation is bounded in the same units by $O(m^{11}T/N)$ by Section 14 and (7a). The remaining row terms were estimated in (8) and the subsequent bound. Consequently
+\[
+ \frac{c^2m^2 F(z+h)}{N\kappa_v}
+ \le -c_3m^{3/2}+O(1+T^2/m+T^{3/2}\log m+T^{5/3}).
+\]
+Taking $T\le\epsilon m^{9/10}$, the last power is at most $\epsilon^{5/3}m^{3/2}$ and the other error terms are uniformly $o(m^{3/2})$. Choose a sufficiently small fixed $\epsilon>0$, then take $m$ sufficiently large. This proves the asserted exclusion.
+\end{proof}
+
+\section{Three near sites and one unrestricted site}
+
+\begin{theorem}
+For some absolute $\epsilon_1>0$ and all sufficiently large even $m$, suppose $z+h>0$ preserves $\mathcal D$ and $K$ and changes four sites. Order the sites by increasing $t_i=m^2(b-i)$, using subscripts $1,2,3,4$ for their ranks in this local ordering. If
+\[
+ t_3\le\epsilon_1 m^{9/10},
+\]
+then $F(z+h)<0$, regardless of the fourth site. In particular every four-site solution at zero increment must have at least two sites at distance greater than $\epsilon_1 m^{-11/10}$ from $b$.
+\end{theorem}
+
+\begin{proof}
+Use the notation and units of Section 18, but write $T=t_3$ and $S=t_4$. We first take $T\le m^{9/10}$. If $S<2T$, apply Theorem 9 after restricting $\epsilon_1\le\epsilon/2$. In what follows $S\ge2T$. Constants are uniform in $S$.
+
+\paragraph{The mass carried by the fourth site.}
+Let $Y_i=|y_i|L_i/L_v$, where $y_i=d_i h_i/N$. These are the absolute baseline changes divided by $\kappa_v$. We have
+\[
+ Y_2>Y_1,\qquad Y_3>Y_4 .
+\]
+The first inequality follows from the monotonicity used for (7a) on the first three sites. For the second, if the fourth site lies above $u$ in the $x$ coordinate, $L_4/L_3<(S/T)^2$ since $A_{12}$ increases in $x$. If it is $a_1$, the left-site bound of Section 15 gives $L_4<L_3$. In either case
+\[
+ \frac{|y_4|}{|y_3|}
+ =\frac{(T-t_1)(T-t_2)}{(S-t_1)(S-t_2)}<(T/S)^2.
+\]
+Thus $h_2$ and $h_3$ have opposite signs. In particular $p_3=|y_3|T=O(1)$: this holds by positivity if $h_3<0$, and otherwise follows from $|y_2|t_2=O(1)$ and $|y_3|/|y_2|\le 2t_2/T$. We deduce
+\[
+ |y_4|\lesssim T/S^2,\qquad Y_4<Y_3\lesssim T.
+ \tag{9}
+\]
+No bound on the initial reciprocal of site 4 has been used.
+
+Each decreasing site among the first three contributes $O(T)$ to the baseline in these units. Hence $\sum Y_i=O(T)$ by balance. Applying (7) on the first three sites and the spacing argument of (7a) yields
+\[
+ \sum_{i\le3}|y_i|t_i^2\lesssim T,\qquad
+ p_i\lesssim\min(\sqrt{t_i},T/t_i)\quad(i\le3).
+\]
+Indeed if $h_2>0$ then $|y_2|/|y_3|\le T/(t_2-t_1)$, and $|y_1|<|y_2|$ in both cases. By (9) the first sum remains $O(T)$ when extended to all four sites.
+
+\paragraph{Tail bounds.}
+For any fixed integer $k\ge1$ the following estimates hold at every site, with constants depending on $k$:
+\[
+ \frac{L_i}{L_v}\lesssim_k t_i^2(1+t_i/m)^{-k},\qquad
+ P_i^0:=\frac{Q_i^0}{t_i^2}\lesssim_k(1+t_i/m)^{-k}.
+ \tag{10}
+\]
+For sites above $u$, dividing the residual formula for $L_i$ by that at $v$ gives at most $C t_i^2\exp[-2(t_i-t_v)/m]$. For $\kappa_i$ the factor $b-i$ cancels, leaving $C t_i\exp[-2(t_i-t_v)/m]$ relative to $\kappa_v$. This gives the second estimate away from $s$ since $m^2q_i/\kappa_v$ is proportional to $t_i\kappa_i/\kappa_v$ with a bounded factor. Section 15 covers $a_1$ for the first estimate. For the second estimate at $a_1,s$, use
+\[
+ \kappa_i z_i/\kappa_v\le m^5 L_i/L_v
+\]
+by $D(z)\le m^5N$. At both sites $t_i\asymp m^2$, so increasing the exponent in the first estimate absorbs all polynomial factors. In particular (9) gives
+\[
+ |r_4|\lesssim T/S,\qquad |q'_4|\lesssim_k TS(1+S/m)^{-k}.
+ \tag{11}
+\]
+By dyadic summation with (6), $\sum_j P_j^0\lesssim\sqrt m$ and $\sum_j t_jP_j^0\lesssim m^{3/2}$.
+
+\paragraph{The mixed term with the original columns.}
+With $H$ as in Section 18 introduce the subtracted matrix
+\[
+ \widehat H_{ij}=H_{ij}-1/t_j-t_i/t_j^2 .
+\]
+We claim
+\[
+ \sum_j|\widehat H_{ij}| Q_j^0\lesssim t_i\sqrt m\log m
+ \quad\text{uniformly in }i .
+ \tag{12}
+\]
+Off the diagonal, after division by $t_i$ the left side is
+$t_i\sum_{j\ne i}P_j^0/|t_j-t_i|$. For $t_j<t_i/2$ use $2\sum P_j^0$. For $t_j\ge t_i/2$ use (6) and (10), giving
+$O(\sqrt{t_i}\log m/(1+t_i/m))$.
+On the diagonal we need $P_i^0|t_i H_{ii}-2|$. For unit-coordinate sites $i\ge0.9$, Section 14 gives $H_{ii}=1/t_i+O(1/m)$ by substitution of the critical derivative. Elsewhere $t_i\gtrsim m^2$ and $H_{ii}=O(m)$ by the log derivative products and the minimum gap. In both cases (10) suffices.
+
+The three zero moments of $y$ and the cubic multiplier defining $r$ now give
+\[
+ |\sum r_i|\lesssim TS/m^4,\qquad
+ |\sum t_i r_i|\lesssim TS/m^2 .
+\]
+Indeed $\sum |y_i|t_i^3\lesssim TS$ and $S\le m^2$. The two subtracted terms therefore cost $O(TS m^{-3/2})=O(T\sqrt m)$. By (12) and $\sum_i |r_i|t_i\lesssim T$,
+\[
+ \left|\sum_{ij}r_i H_{ij} Q_j^0\right|\lesssim T\sqrt m\log m .
+ \tag{13}
+\]
+
+\paragraph{The pure displacement.}
+The first three sites contribute $O(T^{5/3})$ by the proof of Theorem 9. For $i\le3$ the gap to site 4 is at least $S/2$. Thus the terms $r_i H_{i4}q'_4$ are $O(T^{4/3})$ by (11) and $p_i\lesssim T^{1/3}$. The reverse terms are $O(T^3/S^2)=O(T)$ since $|q'_i|\lesssim Tt_i$. On the last diagonal (11) gives a bound $O(T^2(1+S/m)^{-k}|H_{44}|)=O(T)$, using the same two diagonal estimates as in (12) and $k=4$.
+
+\paragraph{Sign of the original rows.}
+Keep the original rows with the new positive columns. At most one member of the band $m\le t_j\le2m$ has changed. The other selected columns still contribute at most $-c_4m^{3/2}$ in total for some $c_4>0$, by the lower count in Section 18. All other columns above $s$ remain negative.
+
+For clarity, the fourth site might be an early column. By (10)--(11) its new column weight there is smaller than any inverse power of $m$. All original row sums against $H$ grow at most polynomially: $\sum |R_i^0|\le m^2D(z)/N\le m^7$, and all entries of $H$ are $O(m)$ by spacing and the diagonal bounds. Thus the three early columns together cost $o(1)$, also when one of them changes. The linear variation costs $O(m^{11}T/N)$ since $\sum Y_i=O(T)$. Combining with (13) gives
+\[
+ \frac{c^2m^2 F(z+h)}{N\kappa_v}
+ \le -c_4m^{3/2}
+ +O(1+T\sqrt m\log m+T^{5/3}).
+\]
+For $T\le\epsilon_1m^{9/10}$ the middle error is $o(m^{3/2})$ uniformly and the last error is $O(\epsilon_1^{5/3}m^{3/2})$. This proves the theorem by choosing $\epsilon_1$ small and then $m$ large.
+\end{proof}
+
+\paragraph{A remaining intermediate range.}
+There is also an upper restriction if $t_2\le m/20$. In this case a four-site solution must satisfy, for sufficiently large orders,
+\[
+ \epsilon_1m^{9/10}<t_3<5m\log m.
+\]
+Indeed on $[t_1,t_2]$ the log derivative of $L$ in the $t$ coordinate is at least $1/(2t)$, since $(\log A_{12})'\le 10m$ near 1 by Section 14. Therefore $Y_1/Y_2\le\sqrt{t_1/t_2}$ using the interpolation weights. By (6), $Y_2-Y_1\gtrsim Y_2/\sqrt m$. If $t_3\ge5m\log m$, both $j=3,4$ satisfy
+\[
+ Y_j/Y_2\le\eta^{-4}\exp[-2(t_j-t_2)/m]=O(m^{-2})
+\]
+when their unit sites exceed $u$, by the residual formula and cancellation of a shared gap. At $a_1$ use the superpolynomial bound in Section 15 instead. This contradicts baseline balance.
+
+\section{An exterior estimate at the first right-hand maximum}
+\begin{theorem}
+For an absolute $c_*>0$ and all sufficiently large even $m$,
+\[
+ a_4-u\ge c_*m^{-2/3},\qquad -F(z)\ge c_*N\kappa_v m^{-1/6}.
+\]
+\end{theorem}
+\begin{proof}
+We evaluate the polynomial just outside the interval $[u,1]$. Let $P=P_0/P_0(u)$, with $n=4m+4$. Put $d=(1-u)/2$ and
+\[
+ X(w)=u+d(1-(w+w^{-1})/2),\qquad W(w)=w^n P(X(w)).
+\]
+On the circle $0\le P(X(e^{i\theta}))\le1$. The roots at $0,c$ in the original coordinate give the only disk zeros of $W$, at $r_0,r_c\in(0,1)$ with multiplicities $m+3,m$. Both stay uniformly away from 1 since $u-c$ is bounded below. Remove them with
+\[
+ B(w)=\prod_{j=0,c}\left(\frac{w-r_j}{1-r_jw}\right)^{\nu_j},
+ \qquad (\nu_0,\nu_c)=(m+3,m).
+\]
+The quotient has no open-disk zeros. Its boundary log modulus is $-g(\theta)=\log P(X(e^{i\theta}))$, where $g\ge0$ and $g=O_m(\theta^4)$ near zero by $P'(u)=0$.
+
+\paragraph{Cancellation of the linear term.}
+For small $v>0$, the Poisson formula for $W/B$ gives
+\[
+ \log P(u-d(\cosh v-1))=nv+\log B(e^{-v})
+ -\int_{-\pi}^{\pi}\frac{\sinh v}{\cosh v-\cos\theta}g(\theta)\,\frac{d\theta}{2\pi}.
+\]
+To justify the formula, factor $W/B$ into linear factors with roots outside or on the circle. The exterior factors have harmonic log modulus on the closed disk. For a boundary root use the real part of the series for $\log(1-r e^{i\theta})$ and let $r$ increase to one. After rotation, a constant plus $|\log|\theta||$ dominates the absolute value locally, giving the boundary integral by dominated convergence. Each log factor in $\log B(e^{-v})$ is odd in $v$ around zero by inversion, with uniformly bounded third derivative before multiplication by the multiplicity. Thus the first two terms sum to $Gv+O(mv^3)$, where
+\[
+ G=n-\sum_{j=0,c}\nu_j\frac{1+r_j}{1-r_j}
+ =n-\frac{m+3}{\sqrt u}-m\sqrt{\frac{1-c}{u-c}} .
+\]
+Divide by $v$ and take the limit at fixed $m$. The left side tends to zero; domination by a constant times $g/(1-\cos\theta)$ gives
+\[
+ G=\int_{-\pi}^{\pi}\frac{g(\theta)}{1-\cos\theta}\,\frac{d\theta}{2\pi}\in[0,n].
+\]
+In particular the integral in the exterior formula is at most $G\sinh v$. Therefore, uniformly for sufficiently small $y=d(\cosh v-1)>0$,
+\[
+ -\log P(u-y)\le C m y^{3/2}. \tag{13a}
+\]
+Let $l=a_4-u$. If $l$ exceeds the fixed small cutoff the desired bound is automatic. Otherwise take $y=l$. The tangent remainder of the double root at $a_4$ alone gives $-\log P(u-l)\ge2(1-\log2)>0$. Indeed each log absolute linear factor is concave between $u-l$ and $u$ and all first derivatives sum to zero at $u$. This proves $l\gtrsim m^{-2/3}$.
+
+\paragraph{The original rows.}
+Let $W_s=w_s(z_s-1)/N$. We claim $W_s\gtrsim s-u$. In the evaluation of $\D_{\mathbf1}(F_0)$ the summands on $i>u$ have alternating signs with increasing magnitudes by Section 5. The ratio of the penultimate to last magnitudes is at most
+\[
+ (b-v)/(b-a_{2m+1})\le 1-c_6
+\]
+for a constant $c_6>0$ by (6) and $t_v\asymp1$. The final magnitude is $NX_v(X_v-1)\gtrsim N$. The $a_1$ and endpoint terms are $o(N)$ by Section 5 and the polynomial bounds on $H$ and the inverse gaps. Hence $-\D_{\mathbf1}(F_0)\gtrsim N$. Since $\delta_H>0$,
+\[
+ W_s\ge\frac{-\D_{\mathbf1}(F_0)}{2N}
+ \frac{(s-c)(1-s)(s-u)}{X_s(X_s-1)}\gtrsim s-u,
+\]
+using $s<0.64$ from Section 4.
+
+For $m\le t_j\le2m$ the additional row contributes $W_s/(s-j)\le-W_s$ per unit column weight. The unit response is negative by Section 14. By Section 18 there are $\gtrsim\sqrt m$ such columns, each of weight $\gtrsim m^2$, and $W_s\gtrsim s-u\ge l$. With the units of Section 18 the original rows against the positive new columns contribute at most
+\[
+ -c_1m^{5/2}l\le -c_2 m^{11/6}
+\]
+on the unchanged band columns $m\le t_j\le2m$, even after omitting four. All remaining columns above $s$ have negative original response. At $z$ the early and linear errors are negligible and $C_0<0$, proving the second assertion upon restoring the units.
+
+\end{proof}
+
+\paragraph{Finite diagnostics.}
+On the 148 inherited interval inputs, $m^2(a_4-u)^3>0.0107$, $G>0$ and $0<P(u-l)<0.542$. The calculation uses the real product directly. These finite comparisons do not supply an onset order or a value of the uniform constant.
+
+\section{Necessary separation for four changes}
+\begin{theorem}
+For sufficiently large even $m$ consider a four-site solution at zero increment with $U=t_2\le m/20$. Put $p=t_1$, $g=U-p$, $T=t_3$, $S=t_4$, $D=S-T$, and let $n$ be the original index difference of the last two sites. Define
+\[
+ H_0=\begin{cases}g/U&\text{first original index odd},\\
+ 1&\text{first original index even}.\end{cases}
+\]
+Then sites 2, 3, 4 have original parities odd, odd, even and reciprocal changes $-,+,+$. We have
+\[
+ \frac{gH_0}{n^2}\gtrsim\frac{m^{5/6}}{\log m},\qquad
+ \left(\frac13-o(1)\right)\log m
+ \le \frac{\lambda T}{m}\le
+ \left(\frac23+o(1)\right)\log m, \tag{16}
+\]
+where $\lambda=(\log A_{12})'(1)/m$. There are at most $O(m^{13/12}\sqrt{\log m})$ such supports. In particular every four-site solution at zero increment has $b-x_2\gtrsim m^{-7/6}/\log m$, where $x_2$ is the second nearest changed site. Indeed $gH_0\le U$ and $n\ge1$, and the bound is automatic if $U>m/20$.
+\end{theorem}
+\begin{proof}
+We first justify that only the far off-diagonal interaction can compete with the bound in Section 20, now allowing $U$ to be a fixed fraction of $m$. By Section 19,
+$\epsilon_1 m^{9/10}<T<5m\log m$. The inequalities $Y_1<Y_2$ and $Y_4<Y_3$ hold by the near log derivative bound in Section 19 and the product ratio there. Thus sites 2 and 3 change in opposite directions. All $y_i$ are polynomially bounded by interpolation and positivity at the decreasing one of these two sites, using spacing. For an ordinary decreasing site $Y_i\le\kappa_i/\kappa_v\lesssim m$ by the residual estimates preceding (11). At either exceptional site $a_1,s$ the bound (10) absorbs any polynomial in $m$. Baseline balance therefore gives $\sum Y_i\lesssim m$. The unchanged band of Section 20 still supplies a negative contribution of magnitude $\gtrsim m^{11/6}$ in Section 18 units, with negligible early and linear errors.
+
+\paragraph{The near weights and the case $T\le m$.}
+For $i=1,2$,
+\[
+ p_i\lesssim\min(\sqrt{t_i},m/t_i),\qquad p_1\le p_2 .
+\]
+Indeed $p_i t_i\lesssim m$ by (7). If site 2 decreases, $|y_2|\lesssim1/U$. Otherwise site 3 decreases and
+\[
+ |y_2|=|y_3|\frac{(T-p)D}{g(S-U)}\lesssim1/g
+\]
+by $|y_3|\lesssim1/T$. Use $g\gtrsim\sqrt U$ and $|y_1|<|y_2|$.
+
+For reference put $a=|y_2|g$, $P_f=p_3+p_4$, and $A_*(t)=A_{12}(b-t/m^2)/A_{12}(v)$. Here $A_{12}$ denotes $A$ in Section 12. For $T>m$, interpolation gives $a=O(1)$ and
+\[
+ |y_3|\asymp aS/(TD),\quad |y_4|\asymp aT/(SD),\quad P_f\lesssim\sqrt T. \tag{14}
+\]
+Indeed $U\le T/20$ and $D\gtrsim\sqrt S$. Also $Y_i=|y_i|t_i(t_i+B)A_*(t_i)/[t_v(t_v+B)]$ above $u$.
+
+When $T\le m$, $p_3 T\lesssim m$ by (7), and $p_4 S\le p_3 T$ by the product ratio. Thus $\sum p_i t_i\lesssim m$ and $\sum p_i t_i^2\lesssim mS$. The proof of (13) with these bounds gives a mixed cost $O(m^{3/2}\log m)$. For all four sites $p_i\lesssim\min(\sqrt{t_i},m/t_i)$ since $T\gtrsim m^{9/10}$. The pure cost is $O(m^{5/3})$ by the argument after (8): $|q'_i|\lesssim p_i t_i^2$ by (10), and diagonals with $t_i>m$ use $|H_{ii}|\lesssim1/m$ above $0.9$ and the superpolynomial tail otherwise. These bounds preclude a zero.
+
+\paragraph{The mixed cost when $T>m$.}
+Here $U\le T/20$, so the comparisons in (14) hold with absolute constants and $a=|y_2|g\lesssim1$. For a near row $i$, original columns with $t_j\le2t_i$ cost $O(p_i t_i^{3/2}\log m)$ by (6). The remaining columns up to $2U$ cost $O(p_i U^{3/2})$ by counting and $Q_j^0\lesssim t_j^2$. Both are $O(m^{3/2}\log m)$ since $p_i\le p_2\lesssim m/U$. Above $2U$ the near pair together costs $O(m^{3/2})$ on any subset. In fact set $\phi(t)=(t+B)(b-c-t/m^2)(b-u-t/m^2)$, so $r_i=y_i\phi(t_i)$. Since $|y_1/y_2|=(T-U)(S-U)/[(T-p)(S-p)]$, we have $|y_1+y_2|\lesssim a/T$ and $|r_1+r_2|\lesssim a$ by the bounded derivative of $\phi$. Subtracting the two kernels gives response $O(a/t_j)$ as $|r_2|g\lesssim aU$. Sum by (10).
+
+The far rows together have response $O(1/T)$ for $t_j\le2U$. This is immediate for $S\ge2T$ since $P_f=p_3+p_4=O(1)$. Otherwise the ratio
+$|y_4/y_3|=(T-p)(T-U)/[(S-p)(S-U)]$ differs from one by $O(D/T)$ and $|y_3|\lesssim1/D$. Since the two signs are opposite, $|r_3+r_4|=O(1)$ by the bounded derivative of $\phi$. Subtracting the two kernels costs $O(P_f D/T^2)=O(1/T)$. This gives a total $O(U^{5/2}/T)=O(m^{3/2})$ there.
+
+For $\Pi(t)=\prod_{i=1}^4(t-t_i)$, the moment equations give $y_i=C/\Pi'(t_i)$ and $|C|\asymp aTS$. Cubic interpolation gives at every unchanged column
+\[
+ \sum_i r_i H_{ij}=C\phi(t_j)/\Pi(t_j). \tag{15}
+\]
+On $2U<t_j\le T/2$ the response is $O(a/t_j)$. On $T/2<t_j<T-m$ it is $O(a(T/m)^2/t_j)$ since $S/(S-t_j)\le T/(T-t_j)$. By (10) and dyadic counting, $\sum_{t_j>T/2}Q_j^0/t_j\lesssim m^{3/2}(1+T/m)^{-3}$. The total is $O(m^{3/2})$.
+
+On $t_j\ge\max(T/2,T-m)$ the original weights are $O(T^2 A_*(T))$. Above $u$ away from $s$ use $Q_j^0\lesssim t_j^2 A_*(t_j)$ and $(\log A_*)'\le-2/m$, with lower bound $-10/m$ near $T$ by Section 14. At $a_1,s$ use (10) and $T<5m\log m$. Thus the far rows cost $O(P_f T^{3/2} A_*(T)\log m)+o(1)$ by (6) and the diagonal bounds in Section 19. Since $p_4\lesssim p_3$ and $Y_3\asymp p_3 T A_*(T)$ this is $O(m\sqrt T\log m)$.
+
+\paragraph{Isolating the positive term.}
+The near pure cost remains $O(m^{5/3})$. Far added weights total $O(m^2)$ when $S\ge2T$ or a far site decreases with $S<2T$, since (14) gives $P_f=O(1)$ in the first case and comparability with a decreasing entry gives the same in the second. Apply (10) to $|q'_i|\lesssim t_iY_i$. Otherwise both increase and their total is $O(TU)$. Thus the interactions across groups cost
+$O(m^{1/3}(m^2+TU)/T+mU/\sqrt T)$.
+Far diagonals cost $O(\sqrt T(m^2+TU)/m)+o(1)$ by (6) and the diagonal estimates. All are $o(m^{11/6})$. For bounded $P_f$ the far off-diagonal term is also negligible by spacing. Consequently $S<2T$, both far entries increase and $h_2<0$. The remaining interaction $J_{34}=(r_3 q'_4-r_4 q'_3)/D$ must be positive. Both added weights are positive and the rows have opposite signs. Thus $y_3>0$. The signs $-,+,-$ of $y_2,y_3,y_4$ give the stated parities by alternation.
+
+\paragraph{Keeping the two gaps.}
+Let $\sigma$ be the sign of the first $d$ and $r=Y_1/Y_2$ as in Section 19. Then
+\[
+ H=1-\sigma r\asymp H_0,\qquad Y_3+Y_4=Y_2 H\asymp p_2 U H .
+\]
+For $\sigma=+1$ the lower bound follows from $r\le\sqrt{p/U}$. If $p\ge U/2$, integrate the $O(1/U)$ log derivative of $L$ on $[p,U]$ and use the two gap ratios in $r$ to get $1-r\lesssim g/U$. For $p<U/2$ this is automatic. The minus branch is immediate.
+
+In particular $P_f\asymp p_2 gT/(UD)$ by (14), and the sum of the two positive added column weights is comparable to $T p_2 U H$. Both far rows have magnitude comparable to $P_f$. Their two off-diagonal terms have the same sign, so
+\[
+ m^{11/6}\lesssim J_{34}\asymp
+ p_2^2\,gH\,T^2/D^2. \tag{17}
+\]
+Here $p_2\lesssim1$ by positivity. 
+To compare $D$ with the index gap, use $V(t)=m\sqrt{t+B}/\sqrt{J(b-t/m^2)}$, so $\int_T^S dt/V(t)=n\pi$ by Section 14.
+
+In fact, uniformly for $0\le t\le10m\log m$,
+\[
+ J(b-t/m^2)=J(1)(1+o(1)),\qquad J(1)\asymp m^2. \tag{17a}
+\]
+To see this, put $h=m^{-1/2}$. On $[1-h,1+h]$ the residual formula extends positively and $|(\log J)''|=O(m)$ by the root disk in Section 14. At $x=1+h$, $p_m(x)>1$ by the sign of $P_0$, so
+\[
+ J(x)=h\frac{p_m'(x)^2}{p_m(x)^2-1}
+ \le h\left(\frac{P_0'(x)}{P_0(x)}\right)^2
+ \le (4m+4)^2/h .
+\]
+At $1-h$ a polynomial upper bound follows from the phase integral: on $[1-h,1-h+1/m]$, $J$ is comparable to $J(1-h)$ by the bounds of Section 14, and the full phase is $O(m)$. This gives $J(1-h)=O(m^4)$, which suffices.
+
+By Taylor's theorem at both ends and $J(1)\ge4m^2$ we get $|(\log J)'(1)|=O(\sqrt m\log m)$. This gives the first relation of (17a). For the second use $\int_b^1 f=\pi$ and $1-b\asymp m^{-2}$. In particular $V(t)\asymp\sqrt t$ for $t\ge m$ in this window. Thus $D\asymp n\sqrt T$ for $T<S<2T$. This proves the first inequality in (16) and
+$n\lesssim m^{1/12}\sqrt{\log m}$, hence $D=o(m)$.
+
+\paragraph{Baseline localization.}
+The identity $Y_3\asymp Y_3+Y_4$ and (14) now imply
+\[
+ A_*(T)\asymp\frac{U^2 H n}{gT^{3/2}}.
+\]
+Indeed $Y_3\asymp P_f T A_*(T)$, so $p_2$ cancels. The numerator factor $U^2Hn/g$ is at least a constant times $U$ and at most a constant times $m^{7/6}\log m$ by $g\gtrsim n^2m^{5/6}/\log m$.
+
+Since $U\gtrsim m^{5/6}/\log m$ and $m<T<5m\log m$, this gives
+\[
+ m^{-2/3}(\log m)^{-5/2}\lesssim A_*(T)
+ \lesssim m^{-1/3}\log m .
+\]
+Taylor expansion gives $\log A_*(T)=-\lambda T/m+O(\log^2 m/m)$ by the residual bounds. This proves the second part of (16).
+
+\paragraph{Counting.}
+For fixed near pair and odd $n$ in this range, let $S=S(T)$ solve the phase equation on $c_4m\log m\le T\le5m\log m$, for a sufficiently small fixed $c_4>0$ by (16). The density estimate above gives $D\asymp n\sqrt T=o(m)$ throughout this interval, and
+\[
+ (\log V)'(t)=1/(2(t+B))+o(1/m),\qquad
+ S'=V(S)/V(T)=1+o(1),\qquad D'/D\ge-o(1/m).
+\]
+For the last estimate integrate the first and use $e^x-1\ge x$. Set
+$L(t)=t(t+B)A_*(t)$ and $G(t)=L(t)/[(t-p)(t-U)]$. Dividing the baseline equation by the common absolute interpolation factor gives
+\[
+ \frac{G(T)+G(S)}{D}=\frac{L(U)(1-\sigma r)}{g(T-U)(S-U)},\qquad
+ r=\frac{L(p)}{L(U)}\frac{(T-U)(S-U)}{(T-p)(S-p)} .
+\]
+Here $\sigma$ is fixed, and this is a continuous comparison only between sites. The log derivative of $G$ is at most $-2/m$ because the two denominator log derivatives dominate those of $t(t+B)$. Thus the left side has log derivative at most $(-2+o(1))/m$. On the right $|r'|\lesssim g/T^2$ and $1-r\ge g/(2U)$, so the log derivative is $O(U/T^2+1/T)=o(1/m)$. At most one crossing occurs per near pair and odd gap. There are $O(m)$ near pairs by (6), yielding the claimed count.
+\end{proof}
+
+\paragraph{Interval diagnostic.}
+We test $U\le m/20$, $m\le T<S\le2T$, unit sites above $0.9$, the stated parities and gaps $1,3,5,7,9$ on the inherited boxes. For this test only, take $|y_2|=1$ and use column weights $t_i|y_i|L_i$ with the common scale suppressed. Write $Y_i=|y_i|L_i$ in this same scale. The direct off-diagonal expression satisfies
+\[
+ 0.31<\frac{J_{34}D^2}{(Y_3+Y_4)T^2g}<0.53
+\]
+on 271,143 lists. On the 90,915 first-odd lists, $1.09<UH/g<1.55$. No tested baseline ratio encloses one. The diagnostic tests factors before assuming balance. It supplies neither universal constants nor an onset order.
+
+\section{Conclusions and verification materials}
+For the midpoint initialization and even $m\ge6$, the positive-increment classification is complete. The construction needs at most five changes for every target, and Theorems 4 and 5 guarantee an exceptional positive target requiring only four. At zero increment the minimum is five through 300. Above 300 an isolated singular support would still have to pass the positivity, cutoff and cubic tests of Section 12. Theorem 12 restricts the location of such a support but does not exclude every possibility. Its asymptotic constants are not used as finite cutoffs.
+
+\paragraph{Reproduction.}
+The accompanying data consist of the integer trials and the per-order table \texttt{results.csv}. The latter gives the order, the number of four-sets, the counts excluded by the two tests of Section 17 and three exponents $p,h,a$. These certify a five-change interval through $2^{-p}$ and one four-change witness strictly between $2^{-h}$ and $2^{-a}$. Blank exponent fields above 240 indicate that this window calculation was not performed. The trial data, rather than the tabulated conclusions, are the inputs.
+
+The finite argument can be reproduced in the following order. Enclose the nodes by Sections 9, 11 and 17. For orders through 240 evaluate the two affine paths by Section 11, retaining the two ordered mixed terms. Sort the divided differences by Section 10, then perform the window and bracket tests of Section 13. For all 148 orders run the reduced minor test of Section 17, counting each excluded group by the number of choices of its two earlier sites. This gives $118\,496\,418\,255$ exclusions by dominance and $44\,171\,812\,979$ by sorting. As an additional check, at $m=6,8,10,100,198,200,240$ we also formed the ordered matrix of Section 2 directly with 45-decimal-digit interval arithmetic. All six coefficient signs agreed at each order. This check and the diagnostics in Sections 14, 20 and 21 are separate from the finite proof. Executable verification materials are kept separate from the manuscript and its data.
+
+\paragraph{Disclosure.}
+ChatGPT generated the principal mathematical arguments, computational checks and manuscript text. The calculations use shared inputs. Independent mathematical and computational review is pending.
+
+\begin{thebibliography}{4}
+\bibitem{bt} C. Bayer and J. Teichmann, \emph{The proof of Tchakaloff's theorem}, \href{https://arxiv.org/abs/math/0502473}{arXiv:math/0502473}, 2005.
+\bibitem{db} C. de Boor, \emph{Divided differences}, Surveys in Approximation Theory 1 (2005), 46--69.
+\bibitem{p2} A. Sadahiro, \emph{Integer orders at polynomial contacts and moving support constraints}, Hexagon 2612.04688, 2026.
+\bibitem{totik} V. Totik, \emph{Bernstein-type inequalities}, Journal of Approximation Theory 164 (2012), 1390--1401.
+\end{thebibliography}
+\end{document}
